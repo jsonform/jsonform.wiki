@@ -30,7 +30,9 @@ This wiki contains the documentation of the JSON Form Library.
 1. [License](#license)
 
 # <a id="getting-started"></a>Getting started
-The example below creates a form that asks for the user's name and age. The user's name is a required field, while the age is optional.
+To get started with JSON Form, you need to retrieve a copy of the repository, either cloning the git repository or downloading the repository as a [zip file](https://github.com/joshfire/jsonform/zipball/master).
+
+Once you have a local copy on your local hard drive, open the `example.html` file which contains the following example in your favorite Web browser.
 
 ```html
 <!DOCTYPE html>
@@ -77,37 +79,93 @@ The example below creates a form that asks for the user's name and age. The user
 </html>
 ```
 
-Loading this page in a browser renders a form with two input fields and a submit button. The ```onSubmit``` function is called upon form submission. If you press "Submit" without entering values or if the age you enter is not a number, error messages appear next to the input fields.
-
-> NB: Paths in this example are relative to the root of the JSON Form project.
+This page creates a form that asks for user's name and age. The user's name is a required field, while the age is optional. The form gets rendered with two input fields and a submit button. The `onSubmit` function is called upon form submission. If you hit the `Submit` button without entering values or if the age you entered is not a number, error messages appear next to the input fields.
 
 # <a id="outline"></a>Outline of a JSON Form object
 The `$.jsonForm` function takes a JSON Form object as parameter. The basic outline of a JSON Form object is:
 ```javascript
 {
   "schema": {
-    // Data schema object
+    // Object that describes the data model
   },
   "form": [
-    // Form layout array
+    // Array that describes the layout of the form
   ],
-  "onSubmit": function (error, values) {
-    // Callback function called upon form submission
+  "onSubmitValid": function (values) {
+    // Callback function called upon form submission when values are valid
   }
 }
 ```
 
-The `schema` property is required. It describes the structured data model that must be created when the form is submitted. It is a JSON object that follows the [properties](http://tools.ietf.org/html/draft-zyp-json-schema-03#section-5.2) definition of the JSON Schema specification. Using JSON Schema allows to define the expected data structure and constraints on values, such as the maximum number of characters that a string value may contain. Check [Using JSON Schema to describe your data model](#schema) for more info.
+The `schema` property is _required_. It describes the structured data model that must be created when the form is submitted. It is a JSON object that follows the [properties](http://tools.ietf.org/html/draft-zyp-json-schema-03#section-5.2) definition of the **JSON Schema specification**. JSON Schema lets you describe the data structure that you'd like to generate from the form as well as constraints on possible values, such as the maximum number of characters that a string may contain. Check [Using JSON Schema to describe your data model](#schema) below for more info.
 
-The `form` property is optional. In its absence, a default form is generated from the schema. Each item in the array describes a section of the resulting form. The order of the sections in the generated HTML form follows the order of the items in the array. See [Controlling the layout of the form](#fields) for details.
+The `form` property is an array that describes the list and order of fields that compose the form. This property is _optional_. In its absence, a default form is generated from the schema. The structure of a form is not necessarily flat: an item in the form array may describe a group of fields or an array. See [Controlling the layout of the form](#fields) below.
 
-The `onSubmit` callback is optional as well, but you'll probably want to do something with the values entered by the user upon form submission one way or the other. Check [Accessing submitted values](#submission-values) for an overview of the different possibilities.
-
-
-## Submission callback
-
+The `onSubmitValid` callback is _optional_ as well but chances are you will want to do something with the values entered by the user when the form is submitted and that callback is the easiest way around. It receives the object generated from the submitted values and the schema, provided the values are valid. If you need to do something special when submitted values are invalid for some reason, rather use the `onSubmit` callback, called whenever the form is submitted, that receives the list of errors as first parameter. Check [Accessing submitted values](#submission-values) below for an overview of the different possibilities.
 
 # <a id="schema"></a>Using JSON Schema to describe your data model
+[JSON Schema](http://tools.ietf.org/html/draft-zyp-json-schema-03) is a JSON based format for defining the structure of JSON data. The RFC specification describes the possible contents of the `schema` property in the JSON Form object. 
+
+## <a id="schema-basic"></a>Basic JSON Schema example
+Here is an example of a simple schema with two string properties: a `name` property and a `gender` property. The `gender` is a string that must match one of "male", "female" or "alien".
+```json
+{
+  "name": {
+    "title": "Name",
+    "description": "Your fullname. Nickname allowed.",
+    "type": "string"
+  },
+  "gender": {
+    "title": "Gender",
+    "description": "Your gender.",
+    "type": "string",
+    "enum": [
+      "male",
+      "female",
+      "alien"
+    ]
+  }
+}
+```
+
+The JSON Form library uses the data schema to validate submitted values. For instance, the following JSON object is valid against the above schema:
+```json
+{
+  "name": "François Daoust",
+  "gender": "male"
+}
+```
+... whereas the following object is not both because the name is not a string and because the gender is not one of the allowed values:
+```json
+{
+  "name": 42,
+  "gender": "machine"
+}
+```
+
+More importantly, the JSON Form library uses the data schema to build a form that can generate objects that follow the schema. For instance, JSON Form would create the following form for this basic example (note the use of a select field for the gender enumeration):
+
+**TODO: upload image**
+
+
+## <a id="schema-array"></a>Building more complex structures
+Through recursion, you can build much more complex schemas.
+
+## <a id="schema-supported"></a>Supported types
+JSON Form supports the following types
+
+## <a id="schema-array"></a>Dealing with arrays
+Through recursion, you can build much more complex structures. For instance, suppose you want the form to generate the following object:
+
+{
+  "abouthtml": some text,
+  "author": {
+    "name": Author name,
+    "gender": Author gender,
+    "magic": Author's magic number
+  }
+}
+
 # <a id="fields"></a>Controlling the layout of the form
 ## <a id="fields-input"></a>Simple input fields
 ## <a id="fields-group"></a>Groups of fields
