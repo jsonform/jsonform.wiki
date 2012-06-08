@@ -11,6 +11,12 @@ This wiki contains the documentation of the JSON Form Library.
 1. [Getting started](#getting-started)
 1. [Outline of a JSON Form object](#outline)
 1. [Using JSON Schema to describe your data model](#schema)
+ 1. [Basic JSON Schema example](#schema-basic)
+ 1. [Hey, that's not pure JSON Schema!](#schema-shortcut)
+ 1. [Supported types](#schema-supported)
+ 1. [Building more complex structures](#schema-complex)
+ 1. [Dealing with arrays](#schema-array)
+ 1. [Default form layout](#schema-default)
 1. [Controlling the layout of the form](#fields)
  1. [Simple input fields](#fields-input)
  1. [Groups of fields](#fields-group)
@@ -112,12 +118,12 @@ Here is an example of a simple schema with two string properties: a `name` prope
 {
   "name": {
     "title": "Name",
-    "description": "Your fullname. Nickname allowed.",
+    "description": "Nickname allowed",
     "type": "string"
   },
   "gender": {
     "title": "Gender",
-    "description": "Your gender.",
+    "description": "Your gender",
     "type": "string",
     "enum": [
       "male",
@@ -143,28 +149,112 @@ The JSON Form library uses the data schema to validate submitted values. For ins
 }
 ```
 
-More importantly, the JSON Form library uses the data schema to build a form that can generate objects that follow the schema. For instance, JSON Form would create the following form for this basic example (note the use of a select field for the gender enumeration):
+More importantly, the JSON Form library uses the data schema to build the corresponding form. For instance, JSON Form would create the following form for this basic example (note the use of a select field for the gender enumeration):
 
 **TODO: upload image**
 
-
-## <a id="schema-array"></a>Building more complex structures
-Through recursion, you can build much more complex schemas.
-
-## <a id="schema-supported"></a>Supported types
-JSON Form supports the following types
-
-## <a id="schema-array"></a>Dealing with arrays
-Through recursion, you can build much more complex structures. For instance, suppose you want the form to generate the following object:
-
+## <a id="schema-shortcut"></a>Hey, that's not pure JSON Schema!
+If you've already played with JSON Schema, something may bug you in the above example: it is not fully compliant with JSON Schema. The example should rather be:
+```json
 {
-  "abouthtml": some text,
-  "author": {
-    "name": Author name,
-    "gender": Author gender,
-    "magic": Author's magic number
+  "type": "object",
+  "properties": {
+    "name": {
+      "title": "Name",
+      "description": "Nickname allowed",
+      "type": "string"
+    },
+    "gender": {
+      "title": "Gender",
+      "description": "Your gender",
+      "type": "string",
+      "enum": [
+        "male",
+        "female",
+        "alien"
+      ]
+    }
   }
 }
+```
+
+In other words, the wrapping `object` is missing:
+```json
+{
+  "type": "object",
+  "properties": {
+    contents
+  }
+}
+```
+
+True. Good catch, thanks for noticing... It just happens that, in basically all cases in JSON Form, the first level is going to be an object, so you may simply omit that level and start with the `contents` part directly. That said, if you prefer to stick to a pure JSON Schema format, you can! In fact, if your `contents` part defines a property named `properties`, you _must_ define the wrapping context, otherwise JSON Form won't know that you're talking about a `properties` property and will rather think that you're talking about an object whose properties are the children of the `properties` property. See the problem? Don't worry if you don't, simply avoid fields named `properties` and you'll be safe no matter what.
+
+## <a id="schema-supported"></a>Supported types
+JSON Form supports all JSON Schema [types](http://tools.ietf.org/html/draft-zyp-json-schema-03#section-5.1) that make sense in the context of an HTML form:
+* `string` for strings
+* `number` for numbers, including floating numbers
+* `integer` for integers
+* `boolean` for booleans
+* `array` for arrays
+* `object` for objects.
+
+In particular, `null` is not supported because it does not mean much in an HTML form. `any` is not supported either because it's hard to come up with a practical input field that can create any type of data.
+
+Types are the most straightforward constraint you can put on property values. You may add more constraints through other JSON Schema properties. We've already seen `required` to enforce the presence of a value and `enum` as a way to define a list of possible values. You may also use `maxLength` or `pattern` for instance to add constraints that match your needs.
+
+## <a id="schema-complex"></a>Building more complex structures
+The `object` type is interesting as it allows to go to a deeper level and build more complex structures. For instance, you may want to separate properties about an author from the rest of the properties to produce the following data structure:
+```json
+{
+  "message": some text,
+  "author": {
+    "name": name,
+    "gender": gender,
+    "magic": magic_number
+  }
+}
+```
+
+The following JSON Schema would do the trick (omitting the wrapping `object` as usual):
+```json
+{
+  "message": {
+    "type": "string",
+    "title": "Message"
+  },
+  "author": {
+    "type": "object",
+    "title": "Author",
+    "properties": {
+      "name": {
+        "type": "string",
+        "title": "Name"
+      },
+      "gender": {
+        "type": "string",
+        "title": "Gender",
+        "enum": [ "male", "female", "alien" ]
+      },
+      "magic": {
+        "type": "integer",
+        "title": "Magic number",
+        "default": 42
+      }
+    }
+  }
+}
+```
+
+From the schema, JSON Form would generate the following form
+
+*TODO: upload image*
+
+## <a id="schema-array"></a>Dealing with arrays
+
+
+## <a id="schema-default"></a>Default form layout
+
 
 # <a id="fields"></a>Controlling the layout of the form
 ## <a id="fields-input"></a>Simple input fields
