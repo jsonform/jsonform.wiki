@@ -18,6 +18,8 @@ This wiki contains the documentation of the JSON Form Library.
  1. [Dealing with arrays](#schema-array)
  1. [Default form layout](#schema-default)
 1. [Controlling the layout of the form](#fields)
+ 1. [A list of fields](#fields-list)
+ 1. [Referencing nested schema properties](#fields-nested)
  1. [Simple input fields](#fields-input)
  1. [Groups of fields](#fields-group)
  1. [Arrays](#fields-array)
@@ -335,7 +337,7 @@ The JSON Form library uses the information available in the JSON schema to compl
 Other properties are typically used for validation purpose (the `required` property for instance). The mapping and markup generated may evolve in the future, in particular to take advantage of the new form input types introduced in HTML5 when most browsers support them.
 
 # <a id="fields"></a>Controlling the layout of the form
-So far, we've seen how JSON Form turns a JSON schema into an HTML form all on its own. That's great but.. As soon as you start using JSON Form, you'll come up with new use cases that are not covered by default such as:
+So far, we've seen how JSON Form turns a JSON schema into an HTML form all on its own. That's great but... the truth is, as soon as you start using JSON Form, you'll come up with new use cases that are not covered by default such as:
 * It you ask for a password, you may want to generate a **password** input.
 * You may want to add a **_Cancel_ button**, or a snippet of HTML in between two input fields
 * You may want to provide your own validation **error messages**.
@@ -345,8 +347,169 @@ So far, we've seen how JSON Form turns a JSON schema into an HTML form all on it
 * You may want to use a _super dooper_ **image selector** when the field lets the user choose between icons
 * and so on...
 
-In other words, JSON Form's default behavior is all very nice, but it's not quite enough. Power to the people! Great, let's do that... Controlling the layout of the form is precisely the _raison d'être_ of the `form` section in the JSON Form object.
+In other words, JSON Form's default behavior is all very nice, but it's not quite enough. Power to the people! Great, let's do that... Controlling the layout of the form is precisely the _raison d'être_ of the `form` section in the JSON Form object:
+```javascript
+{
+  "schema": {
+    // Data model
+  },
+  "form": [
+    // This is where you can control the layout of the form!
+  ]
+}
+```
 
+Note the split between the data model and the layout. That's on purpose!
+
+## <a id="fields-list"></a>A list of fields
+The `form` section describes the list of fields that compose the HTML form. It is a JSON array. Each item in the list describes a section of the resulting form. The order of the sections in the generated HTML form follows the order of the items in the array.
+
+An array item may be:
+* A **string with the specific value "\*"**. When JSON Form encounters that value, it generates a form with one field per property defined in the schema, using the [default form layout](#schema-default). Use this specific value for simple forms when you simply want to override the remaining form elements (the _Submit_ button in particular). For instance:
+```json
+[
+  "*",
+  {
+    "type": "submit",
+    "title": "Eat this!"
+  }
+]
+```
+* A **string that references the name of a property in the schema**. The JSON Form library generates the default field that matches the property. Use this method when you do not need to override the generated field by itself, but simply its position within the resulting form. If you wonder how you may reference properties that are at a nested level (when the schema includes `object` properties), hold on, we'll cover that [in a minute](#fields-nested). An example that would work for the [Basic JSON Schema example](#schema-basic):
+```json
+[
+  "name",
+  {
+    "type": "help",
+    "helpvalue": "The rest of the form is entirely optional, feel free to ignore."
+  },
+  "gender",
+  {
+    "type": "submit",
+    "title": "Roger"
+  }
+]
+```
+* A **JSON object whose `key` property references references the name of a property in the schema**. The object may also override some of the properties of the schema property and/or define additional properties to control how JSON Form generates the resulting field. Use this method to change the visual aspect of an input field. For instance, to replace the text input by a textarea in the first example:
+```json
+[
+  {
+    "key": "name",
+    "type": "textarea"
+  },
+  "gender",
+  {
+    "type": "submit",
+    "title": "Roger"
+  }
+]
+In case you're wondering, using `"gender"` to reference the schema is strictly equivalent to using `{ "key": "gender" }`, only a bit shorter and more convenient to write.
+```
+* A **JSON object not linked to any property in the schema**. Use this method to produce additional sections in the form, such as fieldsets, helper text, or expandable sections. We've already seen examples _en passant_ with the `help` and `submit` element types. You could also wrap optional fields in an _Optional_ fieldset:
+```json
+[
+  "name",
+  {
+    "type": "fieldset",
+    "title": "Optional",
+    "items": [
+      "gender"
+    ]
+  },
+  {
+    "type": "submit",
+    "title": "Roger"
+  }
+]
+```
+
+When you don't define a `form` section, JSON Form creates a default one for you and generates the corresponding form:
+```json
+[
+  "*",
+  {
+    "type": "actions",
+    "items": [
+      {
+        "type": "submit",
+        "title": "Submit"
+      }
+    ]
+  }
+]
+```
+
+In other words, it produces a form that contains all properties defined in the schema (represented by the `\*` value) followed by an `actions` fieldset that contains a `submit` button.
+
+## <a id="fields-nested"></a>Referencing nested schema properties
+The examples of the previous section stuck to _flat_ schemas, in other words schemas that do not contain `object` or `array` properties. Adding them back in the mix produces nested properties, and property names that appear at a deeper level may not be globally unique across the schema.
+
+To reference a property that is listed in the `properties` section of an `object` element, simply use a **dotted notation** to describe the path that leads to the property in the schema. For instance, taking the following schema:
+```json
+{
+  "author": {
+    "type": "object",
+    "properties": {
+      "name": {
+        "type": "object",
+        "properties": {
+          "firstname": { "type": "string", "title": "First name" },
+          "lastname": { "type": "string", "title": "Last name" }
+        }
+      }
+    }
+  }
+}
+```
+To reference the `firstname` property from an element in the `form` section, use `"author.name.firstname"`, as in:
+```json
+[
+  "author.name.firstname",
+  "author.name.lastname"
+]
+```
+
+Similarly, to reference a property that is listed in the `items` section of an `array` element, simply use **square brackets** next to the `array` property name combined with the previous dotted notation. For instance, completing a bit the previous schema to turn it into an array of authors:
+```json
+{
+  "authors": {
+    "type": "array",
+    "items": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "object",
+          "properties": {
+            "firstname": { "type": "string", "title": "First name" },
+            "lastname": { "type": "string", "title": "Last name" }
+          }
+        }
+      }
+    }
+  }
+}
+```
+To reference the `firstname` property from an element in the `form` section, use `"authors[].name.firstname"` as in:
+```json
+[
+  {
+    "type": "array",
+    "items": {
+      "authors[].name.firstname",
+      "authors[].name.lastname"
+    }
+  }
+]
+```
+
+**Beware:** It is relatively easy to create an _invalid_ form when the schema contains arrays. You can only reference array items from an element in the `form` section that is itself in an array. More generally speaking, the _depth_ of the element in the `form` section must match that of the element in the schema. The following `form` section is **not valid** because the form element references an array item whereas it is not contained in an array:
+```json
+[
+  "authors[].name.firstname",
+  "authors[].name.lastname"
+]
+```
+ 
 ## <a id="fields-input"></a>Simple input fields
 ## <a id="fields-group"></a>Groups of fields
 ## <a id="fields-array"></a>Arrays
