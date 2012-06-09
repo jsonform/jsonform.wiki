@@ -403,8 +403,8 @@ An array item may be:
     "title": "Roger"
   }
 ]
-In case you're wondering, using `"gender"` to reference the schema is strictly equivalent to using `{ "key": "gender" }`, only a bit shorter and more convenient to write.
 ```
+In case you're wondering, using `"gender"` to reference the schema is strictly equivalent to using `{ "key": "gender" }`, only a bit shorter and more convenient to write.
 * A **JSON object not linked to any property in the schema**. Use this method to produce additional sections in the form, such as fieldsets, helper text, or expandable sections. We've already seen examples _en passant_ with the `help` and `submit` element types. You could also wrap optional fields in an _Optional_ fieldset:
 ```json
 [
@@ -442,9 +442,7 @@ When you don't define a `form` section, JSON Form creates a default one for you 
 In other words, it produces a form that contains all properties defined in the schema (represented by the `\*` value) followed by an `actions` fieldset that contains a `submit` button.
 
 ## <a id="fields-nested"></a>Referencing nested schema properties
-The examples of the previous section stuck to _flat_ schemas, in other words schemas that do not contain `object` or `array` properties. Adding them back in the mix produces nested properties, and property names that appear at a deeper level may not be globally unique across the schema.
-
-To reference a property that is listed in the `properties` section of an `object` element, simply use a **dotted notation** to describe the path that leads to the property in the schema. For instance, taking the following schema:
+The examples of the previous section stuck to _flat_ schemas, i.e. schemas that do not contain `object` or `array` properties. Adding these possibilities back in the mix produces nested properties. Property names that appear at a deeper level may not be globally unique across the schema so you cannot simply reference them by their name. To reference a property that is listed in the `properties` section of an `object` element, simply use a **dotted notation** to describe the path that leads to the property in the schema. For instance, taking the following schema:
 ```json
 {
   "author": {
@@ -502,7 +500,7 @@ To reference the `firstname` property from an element in the `form` section, use
 ]
 ```
 
-**Beware:** It is relatively easy to create an _invalid_ form when the schema contains arrays. You can only reference array items from an element in the `form` section that is itself in an array. More generally speaking, the _depth_ of the element in the `form` section must match that of the element in the schema. The following `form` section is **not valid** because the form element references an array item whereas it is not contained in an array:
+**Beware:** It is relatively easy to create an _invalid_ form when the schema contains arrays. You can only reference array items from an element in the `form` section that is itself part of an array. Said differently, the _array depth_ of an element in the `form` section must match that of the element it references in the schema. The following `form` section is **not valid** because the form element is not part of an array but still references an array item:
 ```json
 [
   "authors[].name.firstname",
