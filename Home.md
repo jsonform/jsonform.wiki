@@ -7,7 +7,7 @@ The generated HTML form includes client-side validation logic and provides direc
 
 This wiki contains the documentation of the JSON Form Library.
 
-# Table of Contents
+# <a id="toc"></a>Table of Contents
 1. [Getting started](#getting-started)
 1. [Outline of a JSON Form object](#outline)
 1. [Using JSON Schema to describe your data model](#schema)
@@ -118,6 +118,9 @@ Once you have a local copy on your local hard drive, open the `example.html` fil
 
 This page creates a form that asks for user's name and age. The user's name is a required field, while the age is optional. The form gets rendered with two input fields and a submit button. The `onSubmit` function is called upon form submission. If you hit the `Submit` button without entering values or if the age you entered is not a number, error messages appear next to the input fields.
 
+---
+[Back to top](#toc)
+
 # <a id="outline"></a>Outline of a JSON Form object
 The `$.jsonForm` function takes a JSON Form object as parameter. The basic outline of a JSON Form object is:
 ```javascript
@@ -139,6 +142,9 @@ The `schema` property is _required_. It describes the structured data model that
 The `form` property is an array that describes the list and order of fields that compose the form. This property is _optional_. In its absence, a default form is generated from the schema. The structure of a form is not necessarily flat: an item in the form array may describe a group of fields or an array. See [Controlling the layout of the form](#fields) below.
 
 The `onSubmitValid` callback is _optional_ as well but chances are you will want to do something with the values entered by the user when the form is submitted and that callback is the easiest way around. It receives the object generated from the submitted values and the schema, provided the values are valid. If you need to do something special when submitted values are invalid for some reason, rather use the `onSubmit` callback, called whenever the form is submitted, that receives the list of errors as first parameter. Check [Accessing submitted values](#submission-values) below for an overview of the different possibilities.
+
+---
+[Back to top](#toc)
 
 # <a id="schema"></a>Using JSON Schema to describe your data model
 [JSON Schema](http://tools.ietf.org/html/draft-zyp-json-schema-03) is a JSON based format for defining the structure of JSON data. The RFC specification describes the possible contents of the `schema` property in the JSON Form object. 
@@ -184,6 +190,9 @@ More importantly, the JSON Form library uses the data schema to build the corres
 
 **TODO: upload image**
 
+---
+[Back to top](#toc)
+
 ## <a id="schema-shortcut"></a>Hey, that's not pure JSON Schema!
 If you've already played with JSON Schema, something may bug you in the above example: it is not fully compliant with JSON Schema. The example should rather be:
 ```json
@@ -221,6 +230,9 @@ In other words, the wrapping `object` is missing:
 
 True. Good catch, thanks for noticing... It just happens that, in basically all cases in JSON Form, the first level is going to be an object, so you may simply omit that level and start with the `contents` part directly. That said, if you prefer to stick to a pure JSON Schema format, you can! In fact, if your `contents` part defines a property named `properties`, you _must_ define the wrapping context, otherwise JSON Form won't know that you're talking about a `properties` property and will rather think that you're talking about an object whose properties are the children of the `properties` property. See the problem? Don't worry if you don't, simply avoid fields named `properties` and you'll be safe no matter what.
 
+---
+[Back to top](#toc)
+
 ## <a id="schema-supported"></a>Supported types
 JSON Form supports all JSON Schema [types](http://tools.ietf.org/html/draft-zyp-json-schema-03#section-5.1) that make sense in the context of an HTML form:
 * `string` for strings
@@ -233,6 +245,9 @@ JSON Form supports all JSON Schema [types](http://tools.ietf.org/html/draft-zyp-
 In particular, `null` is not supported because it does not mean much in an HTML form, and `any` is not supported either because it's hard to come up with a practical input field that can create any type of data.
 
 Types are the most straightforward constraint you can put on property values. All properties must have a `type`, otherwise JSON Form will go berserk and attempt to destroy the Earth. You may add more constraints using other JSON Schema properties. We've already seen `required` to enforce the presence of a value and `enum` as a way to define a list of possible values. You may also use `maxLength` or `pattern` for instance to add constraints that match your needs.
+
+---
+[Back to top](#toc)
 
 ## <a id="schema-complex"></a>Building more complex structures
 The `object` type is interesting because it allows to nest objects and build more complex structures. For instance, you may want to separate properties about an author from the rest of the properties to produce the following data structure:
@@ -280,6 +295,9 @@ The following JSON Schema would do the trick (omitting the wrapping `object` as 
 By default, JSON Form groups all the input fields created from the properties of an `object` together in a `fieldset`:
 
 **TODO: upload image**
+
+---
+[Back to top](#toc)
 
 ## <a id="schema-array"></a>Dealing with arrays
 Arrays are a pain to support in a form. By essence, the number of items in an array is up to the user of the form so there needs to be some way to add/remove items. That's just the first step though. You'll quickly want some way to reorder items in an array as well, or to define array items that are more than just a simple input field. Oh, by the way, nesting arrays would be good too, _kthxbai_.
@@ -347,6 +365,9 @@ There is one important restriction to keep in mind: while JSON Schema allows to 
 }
 ```
 
+---
+[Back to top](#toc)
+
 ## <a id="schema-default"></a>Default form layout
 To generate the form, the JSON Form library parses the schema recursively and checks the `type` and options of the properties it defines to decide upon the type of HTML form input to append to the form. The following mapping is used:
 * A `string` property that defines a list of possible values in an `enum` property generates a **selection field**, i.e. a `<select>` element
@@ -363,6 +384,9 @@ The JSON Form library uses the information available in the JSON schema to compl
 * The `default` property sets the **initial value** of a field.
 
 Other properties are typically used for validation purpose (the `required` property for instance). The mapping and markup generated may evolve in the future, in particular to take advantage of the new form input types introduced in HTML5 when most browsers support them.
+
+---
+[Back to top](#toc)
 
 # <a id="fields"></a>Controlling the layout of the form
 So far, we've seen how JSON Form turns a JSON schema into an HTML form all on its own. That's great but... the truth is, as soon as you start using JSON Form, you'll come up with new use cases that are not covered by default such as:
@@ -469,6 +493,9 @@ When you don't define a `form` section, JSON Form creates a default one for you 
 
 In other words, it produces a form that contains all properties defined in the schema (represented by the `\*` value) followed by an `actions` fieldset that contains a `submit` button.
 
+---
+[Back to top](#toc)
+
 ## <a id="fields-nested"></a>Referencing nested schema properties
 The examples of the previous section stuck to _flat_ schemas, i.e. schemas that do not contain `object` or `array` properties. Adding these possibilities back in the mix produces nested properties. Property names that appear at a deeper level may not be globally unique across the schema so you cannot simply reference them by their name. To reference a property that is listed in the `properties` section of an `object` element, simply use a **dotted notation** to describe the path that leads to the property in the schema. For instance, taking the following schema:
 ```json
@@ -536,7 +563,10 @@ To reference the `firstname` property from an element in the `form` section, use
 ]
 ```
 
-Now that you know how to author the `form` section and reference properties in the underlying schema, let's have a look at the list of form fields included in JSON Form. There are about 25 of them ranging from the usual text input field to tabs and HTML editor. That list will grow over time. If you cannot find the field you're looking for in the list below, no big deal, you can easily create your own one! Check the [Extending JSON Form](#extending) section for more info.
+---
+[Back to top](#toc)
+
+Now that you know how to author the `form` section and reference properties in the underlying schema, let's have a look at the list of form fields included in JSON Form. There are about 25 of them ranging from the usual text input field to tabs and HTML editor. That list will grow over time. If you cannot find the field you're looking for in the list below, no big deal, just create your own field! Check the [Extending JSON Form](#extending) section for more info.
 
 ## <a id="fields-strings"></a>Text input fields
 ### <a id="fields-text"></a>`text`
@@ -545,17 +575,29 @@ Now that you know how to author the `form` section and reference properties in t
 ### <a id="fields-wysihtml5"></a>`wysihtml5`
 ### <a id="fields-ace"></a>`ace`
 
+---
+[Back to top](#toc)
+
 ## <a id="fields-check"></a>Checkbox fields
 ### <a id="fields-checkbox"></a>`checkbox`
+
+---
+[Back to top](#toc)
 
 ## <a id="fields-selection"></a>Selection fields
 ### <a id="fields-select"></a>`select`
 ### <a id="fields-radios"></a>`radios`
 ### <a id="fields-checkboxes"></a>`checkboxes`
 
+---
+[Back to top](#toc)
+
 ## <a id="fields-arrays"></a>Arrays
 ### <a id="fields-array"></a>`array`
 ### <a id="fields-tabarray"></a>`tabarray`
+
+---
+[Back to top](#toc)
 
 ## <a id="fields-groups"></a>Groups of fields
 ### <a id="fields-fieldset"></a>`fieldset`
@@ -564,25 +606,43 @@ Now that you know how to author the `form` section and reference properties in t
 ### <a id="fields-advancedfieldset"></a>`advancedfieldset`
 ### <a id="fields-authfieldset"></a>`authfieldset`
 
+---
+[Back to top](#toc)
+
 ## <a id="fields-alternative"></a>Alternative sections
 ### <a id="fields-selectfieldset"></a>`selectfieldset`
+
+---
+[Back to top](#toc)
 
 ## <a id="fields-buttons"></a>Buttons
 ### <a id="fields-submit"></a>`submit`
 ### <a id="fields-button"></a>`button`
 
+---
+[Back to top](#toc)
+
 ## <a id="fields-files"></a>File upload
 ### <a id="fields-file"></a>`file`
 ### <a id="fields-file-transloadit"></a>`file-transloadit`
+
+---
+[Back to top](#toc)
 
 ## <a id="fields-misc"></a>Miscellaneous fields
 ### <a id="fields-help"></a>`help`
 ### <a id="fields-hidden"></a>`hidden`
 
+---
+[Back to top](#toc)
+
 # <a id="submission"></a>Form submission
 ## <a id="submission-validation"></a>Validation
 ## <a id="submission-error"></a>Error reporting
 ## <a id="submission-values"></a>Accessing submitted values
+
+---
+[Back to top](#toc)
 
 # <a id="previous"></a>Using previously submitted values to initialize a form
 Gathering user input is great but that's seldom something you'll do once and for all. Whether it is to fix some value, adjust settings or simply because you can, you'll most probably want to allow your users to get back to a form that they previously submitted and change some values.
@@ -607,10 +667,17 @@ Taking back the _friends_ example, here is how you could pass on the list of fri
 }
 ```
 
+---
+[Back to top](#toc)
+
 # <a id="extending"></a>Extending JSON Form
 ## <a id="extending-view"></a>Field's view
 ## <a id="extending-onbeforerender"></a>Binding to onBeforeRender
 ## <a id="extending-oninsert"></a>Binding to onInsert
+
+---
+[Back to top](#toc)
+
 # <a id="examples"></a>Examples
 # <a id="references"></a>References
 
@@ -634,3 +701,7 @@ All of these libraries are in the [deps](https://github.com/joshfire/jsonform/tr
 The JSON Form library is available under the [MIT license](https://raw.github.com/joshfire/jsonform/master/LICENSE).
 
 All the libraries that JSON Form may depend on are licensed under the MIT license, except for the JSON Schema Validator, licensed under the BSD 3 Clause license.
+
+
+---
+[Back to top](#toc)
