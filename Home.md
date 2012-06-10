@@ -11,27 +11,55 @@ This wiki contains the documentation of the JSON Form Library.
 1. [Getting started](#getting-started)
 1. [Outline of a JSON Form object](#outline)
 1. [Using JSON Schema to describe your data model](#schema)
- 1. [Basic JSON Schema example](#schema-basic)
- 1. [Hey, that's not pure JSON Schema!](#schema-shortcut)
- 1. [Supported types](#schema-supported)
- 1. [Building more complex structures](#schema-complex)
- 1. [Dealing with arrays](#schema-array)
- 1. [Default form layout](#schema-default)
+    1. [Basic JSON Schema example](#schema-basic)
+    1. [Hey, that's not pure JSON Schema!](#schema-shortcut)
+    1. [Supported types](#schema-supported)
+    1. [Building more complex structures](#schema-complex)
+    1. [Dealing with arrays](#schema-array)
+    1. [Default form layout](#schema-default)
 1. [Controlling the layout of the form](#fields)
- 1. [A list of fields](#fields-list)
- 1. [Referencing nested schema properties](#fields-nested)
- 1. [Simple input fields](#fields-input)
- 1. [Groups of fields](#fields-group)
- 1. [Arrays](#fields-array)
- 1. [Advanced fields](#fields-advanced)
+    1. [A list of fields](#fields-list)
+    1. [Referencing nested schema properties](#fields-nested)
+    1. [Text input fields](#fields-strings)
+        1. [`text`](#fields-text)
+        1. [`password`](#fields-password)
+        1. [`textarea`](#fields-textarea)
+        1. [`wysihtml5`](#fields-wysihtml5)
+        1. [`ace`](#fields-ace)
+    1. [Checkbox fields](#fields-check)
+        1. [`checkbox`](#fields-checkbox)
+    1. [Selection fields](#fields-selection)
+        1. [`select`](#fields-select)
+        1. [`radios`](#fields-radios)
+        1. [`checkboxes`](#fields-checkboxes)
+    1. [Arrays](#fields-arrays)
+        1. [`array`](#fields-array)
+        1. [`tabarray`](#fields-tabarray)
+    1. [Groups of fields](#fields-groups)
+        1. [`fieldset`](#fields-fieldset)
+        1. [`section`](#fields-section)
+        1. [`actions`](#fields-actions)
+        1. [`advancedfieldset`](#fields-advancedfieldset)
+        1. [`authfieldset`](#fields-authfieldset)
+    1. [Alternative sections](#fields-alternative)
+        1. [`selectfieldset`](#fields-selectfieldset)
+    1. [Buttons](#fields-buttons)
+        1. [`submit`](#fields-submit)
+        1. [`button`](#fields-button)
+    1. [File upload](#fields-files)
+        1. [`file`](#fields-file)
+        1. [`file-transloadit`](#fields-file-transloadit)
+    1. [Miscellaneous fields](#fields-misc)
+        1. [`help`](#fields-help)
+        1. [`hidden`](#fields-hidden)
 1. [Form submission](#submission)
- 1. [Validation](#submission-validation)
- 1. [Error reporting](#submission-error)
- 1. [Accessing submitted values](#submission-values)
+    1. [Validation](#submission-validation)
+    1. [Error reporting](#submission-error)
+    1. [Accessing submitted values](#submission-values)
 1. [Extending JSON Form](#extending)
- 1. [Field's _view_](#extending-view)
- 1. [Binding to `onBeforeRender`](#extending-onbeforerender)
- 1. [Binding to `onInsert`](#extending-oninsert)
+    1. [Field's _view_](#extending-view)
+    1. [Binding to `onBeforeRender`](#extending-onbeforerender)
+    1. [Binding to `onInsert`](#extending-oninsert)
 1. [Using previously submitted values to initialize a form](#previous)
 1. [Examples](#examples)
 1. [References](#references)
@@ -507,17 +535,77 @@ To reference the `firstname` property from an element in the `form` section, use
   "authors[].name.lastname"
 ]
 ```
- 
-## <a id="fields-input"></a>Simple input fields
-## <a id="fields-group"></a>Groups of fields
-## <a id="fields-array"></a>Arrays
-## <a id="fields-advanced"></a>Advanced fields
+
+Now that you know how to author the `form` section and reference properties in the underlying schema, let's have a look at the list of form fields included in JSON Form. There are about 25 of them ranging from the usual text input field to tabs and HTML editor. That list will grow over time. If you cannot find the field you're looking for in the list below, no big deal, you can easily create your own one! Check the [Extending JSON Form](#extending) section for more info.
+
+## <a id="fields-strings"></a>Text input fields
+### <a id="fields-text"></a>`text`
+### <a id="fields-password"></a>`password`
+### <a id="fields-textarea"></a>`textarea`
+### <a id="fields-wysihtml5"></a>`wysihtml5`
+### <a id="fields-ace"></a>`ace`
+
+## <a id="fields-check"></a>Checkbox fields
+### <a id="fields-checkbox"></a>`checkbox`
+
+## <a id="fields-selection"></a>Selection fields
+### <a id="fields-select"></a>`select`
+### <a id="fields-radios"></a>`radios`
+### <a id="fields-checkboxes"></a>`checkboxes`
+
+## <a id="fields-arrays"></a>Arrays
+### <a id="fields-array"></a>`array`
+### <a id="fields-tabarray"></a>`tabarray`
+
+## <a id="fields-groups"></a>Groups of fields
+### <a id="fields-fieldset"></a>`fieldset`
+### <a id="fields-section"></a>`section`
+### <a id="fields-actions"></a>`actions`
+### <a id="fields-advancedfieldset"></a>`advancedfieldset`
+### <a id="fields-authfieldset"></a>`authfieldset`
+
+## <a id="fields-alternative"></a>Alternative sections
+### <a id="fields-selectfieldset"></a>`selectfieldset`
+
+## <a id="fields-buttons"></a>Buttons
+### <a id="fields-submit"></a>`submit`
+### <a id="fields-button"></a>`button`
+
+## <a id="fields-files"></a>File upload
+### <a id="fields-file"></a>`file`
+### <a id="fields-file-transloadit"></a>`file-transloadit`
+
+## <a id="fields-misc"></a>Miscellaneous fields
+### <a id="fields-help"></a>`help`
+### <a id="fields-hidden"></a>`hidden`
+
 # <a id="submission"></a>Form submission
 ## <a id="submission-validation"></a>Validation
 ## <a id="submission-error"></a>Error reporting
 ## <a id="submission-values"></a>Accessing submitted values
 
 # <a id="previous"></a>Using previously submitted values to initialize a form
+Gathering user input is great but that's seldom something you'll do once and for all. Whether it is to fix some value, adjust settings or simply because you can, you'll most probably want to allow your users to get back to a form that they previously submitted and change some values.
+
+In order to enable that possibility, there needs to be some way to initialize a form with previously submitted values. There's a JSON Form property for that, it's called `value`. Simply set that property to the object generated when the form was previously submitted, and JSON Form will initialize the form accordingly.
+
+Taking back the _friends_ example, here is how you could pass on the list of friends that JSON Form might have generated when the form was submitted:
+```json
+{
+  "schema": {
+    "friends": {
+      // See "Dealing with arrays"
+    }
+  },
+  "value": {
+    "friends": [
+      { "nick": "tidoust", "gender": "male", "age": 34 },
+      { "nick": "titine", "gender": "female", "age": 6 },
+      { "nick": "E.T.", "gender": "alien" }
+    ]
+  }
+}
+```
 
 # <a id="extending"></a>Extending JSON Form
 ## <a id="extending-view"></a>Field's view
@@ -528,8 +616,8 @@ To reference the `firstname` property from an element in the `form` section, use
 
 # <a id="deps"></a>Dependencies
 At a minimum, the JSON Form library depends on:
-- [jQuery](http://jquery.com/)
-- The [Underscore.js](http://documentcloud.github.com/underscore/) utility belt
+- [jQuery](http://jquery.com/) v1.7.1 or above
+- The [Underscore.js](http://documentcloud.github.com/underscore/) utility belt, v1.2.3 or above
 
 The JSON Form library may require further libraries, depending on the features you need for the forms you need to render. In particular:
 - [Bootstrap](http://twitter.github.com/bootstrap/) v2.0.3 or above is more or less needed (unless you enjoy ugly forms, that is) if you don't provide your own styles. JSON Form only needs the ```bootstrap.css``` file.
