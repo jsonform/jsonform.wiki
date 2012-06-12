@@ -41,15 +41,15 @@ This wiki contains the documentation of the JSON Form Library.
         1. [`select`](#fields-select)
         1. [`radios`](#fields-radios)
         1. [`checkboxes`](#fields-checkboxes)
+    1. [Groups of fields](#fields-groups)
+        1. [`fieldset`](#fields-fieldset)
+        1. [`advancedfieldset`](#fields-advancedfieldset)
+        1. [`authfieldset`](#fields-authfieldset)
+        1. [`section`](#fields-section)
+        1. [`actions`](#fields-actions)
     1. [Arrays](#fields-arrays)
         1. [`array`](#fields-array)
         1. [`tabarray`](#fields-tabarray)
-    1. [Groups of fields](#fields-groups)
-        1. [`fieldset`](#fields-fieldset)
-        1. [`section`](#fields-section)
-        1. [`actions`](#fields-actions)
-        1. [`advancedfieldset`](#fields-advancedfieldset)
-        1. [`authfieldset`](#fields-authfieldset)
     1. [Alternative sections](#fields-alternative)
         1. [`selectfieldset`](#fields-selectfieldset)
     1. [Buttons](#fields-buttons)
@@ -673,12 +673,10 @@ The name says it all. Use `textarea` to generate a `<textarea>` field.
 [Back to top](#toc)
 
 ## <a id="fields-check"></a>Checkbox fields
-Checkbox fields are linked to `boolean` properties in the schema.
-
-> See [`checkboxes`](#fields-checkboxes) below if you want your user to select one or more options among a list of possibilities.
+Checkbox fields are linked to `boolean` properties in the schema. They may also be linked to `array` properties whose items schema defines a list of possible values in an `enum` property.
 
 ### <a id="fields-checkbox"></a>`checkbox`
-JSON Form generates a `checkbox` field by default for all schema properties of type `boolean`. A checkbox is kind of dull, because by default it's just a little checkbox and nothing more. You'll probably want some way to define an inline message next to the checkbox for the user. That's the purpose of the `inlinetitle` property.
+JSON Form generates a `checkbox` field by default for all schema properties of type `boolean`. The default checkbox is kind of dull because it really displays a little checkbox. You'll probably want some way to define an inline message next to the checkbox for the user. Good news, that's precisely the purpose of the `inlinetitle` property.
 
 ```json
 {
@@ -692,6 +690,44 @@ JSON Form generates a `checkbox` field by default for all schema properties of t
     {
       "key": "flag",
       "inlinetitle": "Check this box if you are over 18"
+    }
+  ]
+}
+```
+
+### <a id="fields-checkboxes"></a>`checkboxes`
+If you need the user to select one or more options among a list of choices, the `checkboxes` form field is for your. It applies to an `array` property whose items schema explicitly defines a list of possible values in an `enum` property.
+
+If you want to replace the values that appear in the schema by more user-friendly values, simply define the mapping between the values and the option's label in a `titleMap` as in the following example.
+
+```json
+{
+  "schema": {
+    "menu": {
+      "type": "array",
+      "title": "Options",
+      "items": {
+        "type": "string",
+        "title": "Option",
+        "enum": [
+          "starter",
+          "maincourse",
+          "cheese",
+          "dessert"
+        ]
+      }
+    }
+  },
+  "form": [
+    {
+      "key": "menu",
+      "type": "checkboxes",
+      "titleMap": {
+        "starter": "Starter would be great",
+        "maincourse": "No way I'll skip the main course",
+        "cheese": "Cheddar rules!",
+        "dessert": "Thumbs up for a dessert"
+      }
     }
   ]
 }
@@ -731,24 +767,207 @@ The enumeration defined in the schema sets the list of values that your applicat
 JSON Form generates a `select` field by default for all schema properties of type `string` that define an enumeration list. See above for a typical example.
 
 ### <a id="fields-radios"></a>`radios`
-### <a id="fields-checkboxes"></a>`checkboxes`
+If you'd rather see the list of options rendered as radio buttons, use the `radios` type.
+
+```json
+{
+  "schema": {
+    "language": {
+      "type": "string",
+      "title": "Best language",
+      "enum": [ "JavaScript", "Python", "PHP", "Java", "C++", "other" ]
+    }
+  },
+  "form": [
+    {
+      "key": "language",
+      "type": "radios"
+    }
+  ]
+}
+```
+
+## <a id="fields-groups"></a>Groups of fields
+It is often convenient to group a set of fields together in a form to ease readability and thus improve the user experience. JSON Form provides a few types for that purpose.
+
+### <a id="fields-fieldset"></a>`fieldset`
+JSON Form generates a `fieldset` for all schema properties of type `object`, but you may also want to generate a fieldset without referencing a schema property at all. As you might expect from the name, a `fieldset` field simply produces a `<fieldset>` element in the resulting form.
+
+When set, the `expandable` boolean property tells JSON Form to render the fieldset's title and only expand the fieldset's section when the user clicks on it. This is typically useful for advanced options that users could skip on first read.
+
+If you're using Bootstrap to style the resulting form, please note that it does not include styles for _expandable_ sections at first. You might want to add a few extra stylesheet properties to your CSS to add a visual hint that the section can be expanded/collapsed, for instance:
+```css
+.expandable > legend:before {
+  content: '\25B8';
+  padding-right: 5px;
+}
+.expanded > legend:before {
+  content: '\25BE';
+}``` 
+
+```json
+{
+  "schema": {
+    "comment": {
+      "type": "string",
+      "title": "Comment"
+    },
+    "name": {
+      "type": "string",
+      "title": "Name"
+    },
+    "age": {
+      "type": "number",
+      "title": "Age"
+    }
+  },
+  "form": [
+    {
+      "key": "comment",
+      "type": "textarea"
+    },
+    {
+      "type": "fieldset",
+      "title": "Author",
+      "expandable": true,
+      "items": [
+        "name",
+        "age"
+      ]
+    }
+  ]
+}
+```
+
+### <a id="fields-advancedfieldset"></a>`advancedfieldset`
+The `advancedfieldset` type is a _shortcut_ type. It is the same thing as an expandable `fieldset` whose title is _Advanced settings_.
+
+```json
+{
+  "schema": {
+    "name": {
+      "type": "string",
+      "title": "Name"
+    },
+    "age": {
+      "type": "number",
+      "title": "Age"
+    }
+  },
+  "form": [
+    "name",
+    {
+      "type": "advancedfieldset",
+      "items": [
+        "age"
+      ]
+    }
+  ]
+}
+```
+
+### <a id="fields-authfieldset"></a>`authfieldset`
+The `authfieldset` type is a _shortcut_ type. It is the same thing as an expandable `fieldset` whose title is _Authentication settings_.
+
+```json
+{
+  "schema": {
+    "name": {
+      "type": "string",
+      "title": "Name"
+    },
+    "key": {
+      "type": "string",
+      "title": "Access key"
+    }
+  },
+  "form": [
+    "name",
+    {
+      "type": "authfieldset",
+      "items": [
+        "key"
+      ]
+    }
+  ]
+}
+```
+
+### <a id="fields-section"></a>`section`
+From time to time, you'll want to group fields without generating a proper `<fieldset>`. This might be for styling purpose, or as a convenient way to define a tab in a [`tabarray`](#fields-tabarray). The generic `section` type generates a group of fields without title wrapped in a `<div>` element.
+
+```json
+{
+  "schema": {
+    "comment": {
+      "type": "string",
+      "title": "Comment"
+    },
+    "name": {
+      "type": "string",
+      "title": "Name"
+    },
+    "age": {
+      "type": "number",
+      "title": "Age"
+    }
+  },
+  "form": [
+    {
+      "key": "comment",
+      "type": "textarea"
+    },
+    {
+      "type": "section",
+      "title": "Author",
+      "items": [
+        "name",
+        "age"
+      ]
+    }
+  ]
+}
+```
+### <a id="fields-actions"></a>`actions`
+To highlight the section that contains form [buttons](#fields-buttons), use the `actions` type to wrap button fields in a `<div class="form-actions">` container.
+
+```json
+{
+  "schema": {
+    "search": {
+      "type": "string",
+      "title": "Search"
+    }
+  },
+  "form": [
+    "search",
+    {
+      "type": "actions",
+      "items": [
+        {
+          "type": "submit",
+          "title": "Submit"
+        },
+        {
+          "type": "button",
+          "title": "Cancel"
+        }
+      ]
+    }
+  ]
+}
+```
+
+---
+[Back to top](#toc)
 
 ---
 [Back to top](#toc)
 
 ## <a id="fields-arrays"></a>Arrays
+
 ### <a id="fields-array"></a>`array`
 ### <a id="fields-tabarray"></a>`tabarray`
-
----
-[Back to top](#toc)
-
-## <a id="fields-groups"></a>Groups of fields
-### <a id="fields-fieldset"></a>`fieldset`
-### <a id="fields-section"></a>`section`
-### <a id="fields-actions"></a>`actions`
-### <a id="fields-advancedfieldset"></a>`advancedfieldset`
-### <a id="fields-authfieldset"></a>`authfieldset`
 
 ---
 [Back to top](#toc)
