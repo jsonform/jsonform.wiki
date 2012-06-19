@@ -35,6 +35,7 @@ This wiki contains the documentation of the JSON Form Library.
         1. [`textarea`](#fields-textarea)
         1. [`wysihtml5`](#fields-wysihtml5)
         1. [`ace`](#fields-ace)
+        1. [`color`](#fields-color)
     1. [Checkbox fields](#fields-check)
         1. [`checkbox`](#fields-checkbox)
     1. [Selection fields](#fields-selection)
@@ -622,7 +623,7 @@ Text input fields are linked to `string` properties in the schema. They may be u
 > Check [Selection fields](#fields-selection) if the `string` property defines an `enum` property.
 
 ### <a id="fields-text"></a>`text`
-JSON Form generates a `text` field by default for all schema properties of type `string` (save enumerations). Not much to say about it, that's just a regular `<input type="text">` input field!
+JSON Form generates a `text` field by default for all schema properties of type `string` (save enumerations and colors). Not much to say about it, that's just a regular `<input type="text">` input field!
 
 ### <a id="fields-password"></a>`password`
 If you need to gather a password, simply set the type of the form field's type to `password` to have JSON Form generate an `<input type="password">` input field.
@@ -668,6 +669,24 @@ The name says it all. Use `textarea` to generate a `<textarea>` field.
 ### <a id="fields-wysihtml5"></a>`wysihtml5`
 
 ### <a id="fields-ace"></a>`ace`
+
+### <a id="fields-color"></a>`color`
+JSON Form generates a `color` input field by default for all schema properties of type `string` that also have a `format` property set to `color`.
+
+```json
+{
+  "schema": {
+    "maincolor": {
+      "type": "string",
+      "title": "Main color",
+      "format": "color"
+    }
+  }
+}
+```
+
+Internally, JSON Form uses the [Spectrum](http://bgrins.github.com/spectrum/) library to create the color picker, so make sure that you include the `spectrum.js` and `spectrum.css` libraries before using this type of field.
+
 
 ---
 [Back to top](#toc)
@@ -803,7 +822,8 @@ If you're using Bootstrap to style the resulting form, please note that it does 
 }
 .expanded > legend:before {
   content: '\25BE';
-}``` 
+}
+```
 
 ```json
 {
@@ -1055,15 +1075,16 @@ At a minimum, the JSON Form library depends on:
 - The [Underscore.js](http://documentcloud.github.com/underscore/) utility belt, v1.2.3 or above
 
 The JSON Form library may require further libraries, depending on the features you need for the forms you need to render. In particular:
-- [Bootstrap](http://twitter.github.com/bootstrap/) v2.0.3 or above is more or less needed (unless you enjoy ugly forms, that is) if you don't provide your own styles. JSON Form only needs the ```bootstrap.css``` file.
+- [Bootstrap](http://twitter.github.com/bootstrap/) v2.0.3 or above is more or less needed (unless you enjoy ugly forms, that is) if you don't provide your own styles. JSON Form only needs the `bootstrap.css` file.
 - The [JSON Schema Validator](https://github.com/garycourt/JSV) is used to detect and report validation errors upon form submission. The [deps/opt](https://github.com/joshfire/jsonform/tree/master/deps/opt) folder contains a "build" of the JSON Schema Validator for use in JSON Form.
-- [Bootstrap Dropdowns](http://twitter.github.com/bootstrap/javascript.html#dropdowns) v2.0.3 or above is needed for ```imageselect``` fields.
+- [Bootstrap Dropdowns](http://twitter.github.com/bootstrap/javascript.html#dropdowns) v2.0.3 or above is needed for `imageselect` fields.
 - [jQuery UI Sortable](http://jqueryui.com/demos/sortable/) v1.8.20 or above is required for drag-and-drop support within arrays and tabarrays. Note the plugin itself depends on jQuery IU Core, jQuery UI Mouse, and jQuery UI Widget.
-- [wysihtml5](http://jhollingworth.github.com/bootstrap-wysihtml5/) is required if the form uses ```wysihtml5``` textarea fields.
+- [wysihtml5](http://jhollingworth.github.com/bootstrap-wysihtml5/) is required if the form uses `wysihtml5` textarea fields.
+- [Spectrum](http://bgrins.github.com/spectrum/) is required if the form uses `color` fields.
 
 All of these libraries are in the [deps](https://github.com/joshfire/jsonform/tree/master/deps) folder, although you might want to check their respective Web site for more recent versions.
 
-> NB: JSON Form also uses ```JSON.parse``` and ```JSON.stringify``` which is normally already natively supported by all modern browsers. You may use a JSON library otherwise.
+> NB: JSON Form also uses `JSON.parse` and `JSON.stringify` which is normally already natively supported by all modern browsers. You may use a JSON library otherwise.
 
 # <a id="license"></a>License
 The JSON Form library is available under the [MIT license](https://raw.github.com/joshfire/jsonform/master/LICENSE).
