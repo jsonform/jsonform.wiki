@@ -463,7 +463,7 @@ An array item may be:
   }
 ]
 ```
-* A **JSON object whose `key` property references references the name of a property in the schema**. The object may also override some of the properties of the schema property and/or define additional properties to control how JSON Form generates the resulting field. Use this method to change the visual aspect of an input field. For instance, to replace the text input by a textarea in the first example:
+* A **JSON object whose `key` property references the name of a property in the schema**. The object may also override some of the properties of the schema property and/or define additional properties to control how JSON Form generates the resulting field. Use this method to change the visual aspect of an input field. For instance, to replace the text input by a textarea in the first example:
 ```json
 [
   {
