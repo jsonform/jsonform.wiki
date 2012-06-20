@@ -19,6 +19,7 @@ This wiki contains the documentation of the JSON Form Library.
 1. [Default form layout](#default)
     1. [From schema element to form field](#default-mapping)
     1. [Common schema properties](#default-common)
+    1. [Order of the input fields in the form](#default-order)
 1. [Controlling the layout of the form](#fields)
     1. [A list of fields](#fields-list)
     1. [Referencing nested schema properties](#fields-nested)
@@ -245,7 +246,7 @@ True. Good catch, thanks for noticing... It just happens that, in basically all 
 [Back to top](#toc)
 
 ## <a id="schema-supported"></a>Supported types
-JSON Form supports all JSON Schema [types](http://tools.ietf.org/html/draft-zyp-json-schema-03#section-5.1) that make sense in the context of an HTML form:
+JSON Form supports all JSON Schema [simple types](http://tools.ietf.org/html/draft-zyp-json-schema-03#section-5.1) that make sense in the context of an HTML form:
 * `string` for strings
 * `number` for numbers, including floating numbers
 * `integer` for integers
@@ -253,7 +254,7 @@ JSON Form supports all JSON Schema [types](http://tools.ietf.org/html/draft-zyp-
 * `array` for arrays
 * `object` for objects.
 
-In particular, `null` is not supported because it does not mean much in an HTML form, and `any` is not supported either because it's hard to come up with a practical input field that can create any type of data.
+In particular, `null` is not supported because it does not mean much in an HTML form; `any` and union types are not supported either because it's hard to come up with a practical input field that can create any type of data.
 
 Types are the most straightforward constraint you can put on property values. All properties must have a `type`, otherwise JSON Form will go berserk and attempt to destroy the Earth. You may add more constraints using other JSON Schema properties. We've already seen `required` to enforce the presence of a value and `enum` as a way to define a list of possible values. You may also use `maxLength` or `pattern` for instance to add constraints that match your needs.
 
@@ -384,6 +385,7 @@ There is one important restriction to keep in mind: while JSON Schema allows to 
 ## <a id="default-mapping"></a>From schema element to form field
 To generate the form, the JSON Form library parses the schema recursively and checks the `type` and options of the properties it defines to decide upon the type of HTML form input to append to the form. The following mapping is used:
 * A `string` property that defines a list of possible values in an `enum` property generates a **selection field**, i.e. a `<select>` element
+* A `string` property that defines a `format` property whose value is `color` generates a **color picker field**
 * A generic `string` property generates a **text input** otherwise, i.e. an `<input type="text">` element.
 * A `number` property generates a **text input**, i.e. an `<input type="text">` element.
 * An `integer` property generates a **text input** as well, i.e. an `<input type="text">` element.
@@ -409,6 +411,14 @@ JSON Form also sets the `name` attribute of all input fields to the _id_ of the 
 ---
 [Back to top](#toc)
 
+## <a id="default-order"></a>Order of the input fields in the form
+JSON Form follows the order of the JSON Schema's object properties _as they appear to the code_ when it loops over the object using a `for ... in` loop. Now, even though it seems natural to read an object's definition from top to bottom, there is simply no guarantee that an object's properties will come out in any particular order when JSON Form parses the JSON Schema's object. It just happens that, _most of the time_, the order in which the properties appear to the code are the same as the natural top-to-bottom order... but that's only _most of the time_!
+
+In other words, even it seems to work as you might expect, **you should not assume that the fields of the generated form will follow the order of the properties in the JSON Schema's object**. Is it problematic? It could very well be! Fortunately, JSON Form lets you take control of the layout of the form, let's see how...
+
+---
+[Back to top](#toc)
+
 # <a id="fields"></a>Controlling the layout of the form
 So far, we've seen how JSON Form turns a JSON schema into an HTML form all on its own. That's great but... the truth is, as soon as you start using JSON Form, you'll come up with new use cases that are not covered by default such as:
 * It you ask for a password, you may want to generate a **password** input.
@@ -418,6 +428,7 @@ So far, we've seen how JSON Form turns a JSON schema into an HTML form all on it
 * You may want to hide some input fields in an **_Advanced options_ section**.
 * You may want to display a `textarea` for a `string` property, or `radio` buttons for a selection field
 * You may want to use a _super dooper_ **image selector** when the field lets the user choose between icons
+* You may want to ensure that fields appear in a precise order
 * and so on...
 
 In other words, JSON Form's default behavior is all very nice, but it's not quite enough. Power to the people! Great, let's do that... Controlling the layout of the form is precisely the _raison d'être_ of the `form` section in the JSON Form object:
@@ -438,7 +449,7 @@ Note the split between the data model and the layout. That's on purpose!
 The `form` section describes the list of fields that compose the HTML form. It is a JSON array. Each item in the list describes a section of the resulting form. The order of the sections in the generated HTML form follows the order of the items in the array.
 
 An array item may be:
-* A **string with the specific value "\*"**. When JSON Form encounters that value, it generates a form with one field per property defined in the schema, using the [default form layout](#schema-default). Use this specific value for simple forms when you simply want to override the remaining form elements (the _Submit_ button in particular). For instance:
+* A **string with the specific value "\*"**. When JSON Form encounters that value, it generates a form with one field per property defined in the schema, using the [default form layout](#schema-default). Use this specific value for simple forms when you simply want to override the remaining form elements (the _Submit_ button in particular). Keep in mind that the order of the fields in the generated form is likely going to be the one of the properties in the JSON Schema but that this is not guaranteed. Here is an example of a simple form that uses `*`:
 ```json
 [
   "*",
@@ -518,7 +529,7 @@ In other words, it produces a form that contains all properties defined in the s
 [Back to top](#toc)
 
 ## <a id="fields-nested"></a>Referencing nested schema properties
-The examples of the previous section stuck to _flat_ schemas, i.e. schemas that do not contain `object` or `array` properties. Adding these possibilities back in the mix produces nested properties. Property names that appear at a deeper level may not be globally unique across the schema so you cannot simply reference them by their name. To reference a property that is listed in the `properties` section of an `object` element, simply use a **dotted notation** to describe the path that leads to the property in the schema. For instance, taking the following schema:
+The examples of the previous section stuck to _flat_ schemas, i.e. schemas that do not contain `object` or `array` properties. Adding these possibilities back in the mix produces nested properties. Property names that appear at a deeper level may not be globally unique across the schema so you cannot simply reference them by name. To reference a property that is listed in the `properties` section of an `object` element, simply use a **dotted notation** to describe the **path that leads to the property** in the schema. For instance, consider the following schema:
 ```json
 {
   "author": {
@@ -625,6 +636,9 @@ Text input fields are linked to `string` properties in the schema. They may be u
 ### <a id="fields-text"></a>`text`
 JSON Form generates a `text` field by default for all schema properties of type `string` (save enumerations and colors). Not much to say about it, that's just a regular `<input type="text">` input field!
 
+---
+[Back to top](#toc)
+
 ### <a id="fields-password"></a>`password`
 If you need to gather a password, simply set the type of the form field's type to `password` to have JSON Form generate an `<input type="password">` input field.
 
@@ -645,6 +659,8 @@ If you need to gather a password, simply set the type of the form field's type t
 }
 ```
 
+---
+[Back to top](#toc)
 
 ### <a id="fields-textarea"></a>`textarea`
 The name says it all. Use `textarea` to generate a `<textarea>` field.
@@ -666,6 +682,9 @@ The name says it all. Use `textarea` to generate a `<textarea>` field.
 }
 ```
 
+---
+[Back to top](#toc)
+
 ### <a id="fields-wysihtml5"></a>`wysihtml5`
 
 ### <a id="fields-ace"></a>`ace`
@@ -686,7 +705,6 @@ JSON Form generates a `color` input field by default for all schema properties o
 ```
 
 Internally, JSON Form uses the [Spectrum](http://bgrins.github.com/spectrum/) library to create the color picker, so make sure that you include the `spectrum.js` and `spectrum.css` libraries before using this type of field.
-
 
 ---
 [Back to top](#toc)
@@ -713,6 +731,9 @@ JSON Form generates a `checkbox` field by default for all schema properties of t
   ]
 }
 ```
+
+---
+[Back to top](#toc)
 
 ### <a id="fields-checkboxes"></a>`checkboxes`
 If you need the user to select one or more options among a list of choices, the `checkboxes` form field is for your. It applies to an `array` property whose items schema explicitly defines a list of possible values in an `enum` property.
@@ -785,6 +806,9 @@ The enumeration defined in the schema sets the list of values that your applicat
 ### <a id="fields-select"></a>`select`
 JSON Form generates a `select` field by default for all schema properties of type `string` that define an enumeration list. See above for a typical example.
 
+---
+[Back to top](#toc)
+
 ### <a id="fields-radios"></a>`radios`
 If you'd rather see the list of options rendered as radio buttons, use the `radios` type.
 
@@ -805,6 +829,9 @@ If you'd rather see the list of options rendered as radio buttons, use the `radi
   ]
 }
 ```
+
+---
+[Back to top](#toc)
 
 ## <a id="fields-groups"></a>Groups of fields
 It is often convenient to group a set of fields together in a form to ease readability and thus improve the user experience. JSON Form provides a few types for that purpose.
@@ -859,6 +886,9 @@ If you're using Bootstrap to style the resulting form, please note that it does 
 }
 ```
 
+---
+[Back to top](#toc)
+
 ### <a id="fields-advancedfieldset"></a>`advancedfieldset`
 The `advancedfieldset` type is a _shortcut_ type. It is the same thing as an expandable `fieldset` whose title is _Advanced settings_.
 
@@ -886,6 +916,9 @@ The `advancedfieldset` type is a _shortcut_ type. It is the same thing as an exp
 }
 ```
 
+---
+[Back to top](#toc)
+
 ### <a id="fields-authfieldset"></a>`authfieldset`
 The `authfieldset` type is a _shortcut_ type. It is the same thing as an expandable `fieldset` whose title is _Authentication settings_.
 
@@ -912,6 +945,9 @@ The `authfieldset` type is a _shortcut_ type. It is the same thing as an expanda
   ]
 }
 ```
+
+---
+[Back to top](#toc)
 
 ### <a id="fields-section"></a>`section`
 From time to time, you'll want to group fields without generating a proper `<fieldset>`. This might be for styling purpose, or as a convenient way to define a tab in a [`tabarray`](#fields-tabarray). The generic `section` type generates a group of fields without title wrapped in a `<div>` element.
@@ -948,6 +984,10 @@ From time to time, you'll want to group fields without generating a proper `<fie
   ]
 }
 ```
+
+---
+[Back to top](#toc)
+
 ### <a id="fields-actions"></a>`actions`
 To highlight the section that contains form [buttons](#fields-buttons), use the `actions` type to wrap button fields in a `<div class="form-actions">` container.
 
@@ -981,13 +1021,104 @@ To highlight the section that contains form [buttons](#fields-buttons), use the 
 ---
 [Back to top](#toc)
 
+## <a id="fields-arrays"></a>Arrays
+Arrays introduce a new level of interaction with the user, because the number of items in an array is not know a priori, meaning that the user may manage array items while filling out the form. Array items may be arbitrarily complex, which means that adding an array item could very well produce a series of 10 additional input fields, including groups of fields and nested arrays.
+
+Array items are not necessarily bound to one and only one schema array element. They may actually reference array items that are different positions in the schema. This is great because the data model that suits your code may not match the way you might want users to _think_ about that data. It comes with a price, though: if you don't pay attention, it is relatively easy to generate invalid `form` sections, all the more so if you want to play with nested arrays. In particular, beware of references to schema elements from the form section.
+
+The rule of thumb is: **the number of `[]` in references to schema elements must match the depth of the `array` in the `form` section.**
+
+That rule is illustrated in the example below:
+
+```json
+{
+  "schema": {
+    "friends": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "title": "Friend",
+        "properties": {
+          "nick": {
+            "type": "string",
+            "title": "Nickname"
+          },
+          "animals": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "title": "Animal name"
+            }
+          }
+        }
+      }
+    }
+  },
+  "form": [
+    {
+      "type": "array",
+      "items": [
+        "friends[].nick",
+        {
+          "type": "array",
+          "items": [
+            "friends[].animals[]"
+          ]
+        }
+      ]
+    }
+  ]
+}
+```
+
+### <a id="fields-array"></a>`array`
+JSON Form generates an `array` by default for all properties of type `array` in the JSON Schema. For each array item, JSON Form generates the default form that follows the `items` property of the `array` in the JSON Schema.
+
+The above could simply be written as:
+```json
+{
+  "schema": {...},
+  "form": [
+    "friends"
+  ]
+}
+```
+
+> There is a slight nuance between that definition and the previous one, though. Keep in mind that the order of the fields in the generated form is not guaranteed if you're not explicit about it: the `animals` subarray could potentially appear before `nick` here.
+
+JSON Form creates a first array item in the generated form. That item cannot be removed (although its values may be). JSON Form then adds the necessary logic to add/remove array items, as well as to reorder items in the array. Please note that reordering items works through drag-and-drop and is only available provided the [jQuery UI Sortable](http://jqueryui.com/demos/sortable/) library is loaded.
+
 ---
 [Back to top](#toc)
 
-## <a id="fields-arrays"></a>Arrays
-
-### <a id="fields-array"></a>`array`
 ### <a id="fields-tabarray"></a>`tabarray`
+Users quickly get lost with classic arrays when the number of fields per array item increases. When that happens, switching to a `tabarray` helps roll back to a situation where the list of array items appears as a list of tabs on the left and where only the selected tab is visible in details on the right.
+
+Switching to a `tabarray` is as easy as using the value `tabarray` instead of `array` in the `form` section of the JSON Form object.
+
+```json
+{
+  "schema": {...},
+  "form": [
+    {
+      "type": "tabarray",
+      "items": [
+        "friends[].nick",
+        {
+          "type": "array",
+          "items": [
+            "friends[].animals[]"
+          ]
+        }
+      ]
+    }
+  ]
+}
+```
+
+Visually, the list of tabs on the left is the only thing that the users gets to see at all times, so you're probably going to want to control the label of these tabs for them to make sense to users. By default, JSON Form labels tabs _Item xx_ (where _xx_ gets replaced by the index of the tab, starting at 1).
+
+**TODO: continue**
 
 ---
 [Back to top](#toc)
