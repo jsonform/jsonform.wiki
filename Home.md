@@ -24,45 +24,45 @@ This wiki contains the documentation of the JSON Form Library.
     1. [A list of fields](#fields-list)
     1. [Referencing nested schema properties](#fields-nested)
     1. [Common field properties](#fields-common)
-        1. [`append`](#fields-common-append)
-        1. [`description`](#fields-common-description)
-        1. [`htmlClass`](#fields-common-htmlclass)
-        1. [`notitle`](#fields-common-notitle)
-        1. [`prepend`](#fields-common-prepend)
-        1. [`title`](#fields-common-title)
+        1. [Append a message to a field: the `append` property](#fields-common-append)
+        1. [Describe a field: the `description` property](#fields-common-description)
+        1. [Style fields: the `htmlClass` property](#fields-common-htmlclass)
+        1. [Skip field's title: the `notitle` property](#fields-common-notitle)
+        1. [Prepend a message to a field: the `prepend` property](#fields-common-prepend)
+        1. [Field's title: the `title` property](#fields-common-title)
     1. [Text input fields](#fields-strings)
-        1. [`text`](#fields-text)
-        1. [`password`](#fields-password)
-        1. [`textarea`](#fields-textarea)
-        1. [`wysihtml5`](#fields-wysihtml5)
-        1. [`ace`](#fields-ace)
-        1. [`color`](#fields-color)
+        1. [Simple text: the `text` type](#fields-text)
+        1. [Gathering secrets: the `password` type](#fields-password)
+        1. [Large text: the `textarea` type](#fields-textarea)
+        1. [HTML authoring input: the `wysihtml5` type](#fields-wysihtml5)
+        1. [Code (JavaScript, JSON...): the `ace` type](#fields-ace)
+        1. [Color picker: the `color` type](#fields-color)
     1. [Checkbox fields](#fields-check)
-        1. [`checkbox`](#fields-checkbox)
+        1. [Boolean flag: the `checkbox` type](#fields-checkbox)
+        1. [Multiple options: the `checkboxes` type](#fields-checkboxes)
     1. [Selection fields](#fields-selection)
-        1. [`select`](#fields-select)
-        1. [`radios`](#fields-radios)
-        1. [`checkboxes`](#fields-checkboxes)
+        1. [Selection list: the `select` type](#fields-select)
+        1. [A list of radio buttons: the `radios` type](#fields-radios)
     1. [Groups of fields](#fields-groups)
-        1. [`fieldset`](#fields-fieldset)
-        1. [`advancedfieldset`](#fields-advancedfieldset)
-        1. [`authfieldset`](#fields-authfieldset)
-        1. [`section`](#fields-section)
-        1. [`actions`](#fields-actions)
+        1. [Set of fields: the `fieldset` type](#fields-fieldset)
+        1. [Advanced options section: the `advancedfieldset` type](#fields-advancedfieldset)
+        1. [Authentication settings section: the `authfieldset` type](#fields-authfieldset)
+        1. [Generic group: the `section` type](#fields-section)
+        1. [Group of buttons: the `actions` type](#fields-actions)
     1. [Arrays](#fields-arrays)
-        1. [`array`](#fields-array)
-        1. [`tabarray`](#fields-tabarray)
+        1. [Generic array: the `array` type](#fields-array)
+        1. [Arrays with tabs: the `tabarray` type](#fields-tabarray)
     1. [Alternative sections](#fields-alternative)
-        1. [`selectfieldset`](#fields-selectfieldset)
+        1. [Alternative: the `selectfieldset` type](#fields-selectfieldset)
     1. [Buttons](#fields-buttons)
-        1. [`submit`](#fields-submit)
-        1. [`button`](#fields-button)
+        1. [Submit the form: the `submit` type](#fields-submit)
+        1. [Action button: the `button` type](#fields-button)
     1. [File upload](#fields-files)
-        1. [`file`](#fields-file)
-        1. [`file-transloadit`](#fields-file-transloadit)
+        1. [Upload a file: the `file` type](#fields-file)
+        1. [Upload a file with transloadit: the `file-transloadit` type](#fields-file-transloadit)
     1. [Miscellaneous fields](#fields-misc)
-        1. [`help`](#fields-help)
-        1. [`hidden`](#fields-hidden)
+        1. [Guide users: the `help` type](#fields-help)
+        1. [Hidden form values: the `hidden` type](#fields-hidden)
 1. [Form submission](#submission)
     1. [Validation](#submission-validation)
     1. [Error reporting](#submission-error)
@@ -606,21 +606,21 @@ Use this property to insert a suffix after the generated form input. The propert
 
 See also [`prepend`](#fields-common-prepend)
 
-### <a id="fields-common-description"></a>`description`
+### <a id="fields-common-description"></a>Describe a field: the `description` property
 By default, JSON Form displays the `description` property defined in the schema next to the input field to guide user input. Set this property in the `form` section to override that of the schema element (or to define it if the schema does not).
 
-### <a id="fields-common-htmlclass"></a>`htmlClass`
+### <a id="fields-common-htmlclass"></a>Style fields: the `htmlClass` property
 Use this property to define additional classes for the generated field. Classes must be separated by whitespaces. Note classes are set to the `<div>` element that wraps the input field, not to the input field itself.
 
-### <a id="fields-common-notitle"></a>`notitle`
+### <a id="fields-common-notitle"></a>Skip field's title: the `notitle` property
 Sometimes, you may want JSON Form not to insert a label for the input field. Use this property to ignore the `title` property of the schema element.
 
-### <a id="fields-common-prepend"></a>`prepend`
+### <a id="fields-common-prepend"></a>Prepend a message to a field: the `prepend` property
 Use this property to insert a prefix before the generated form input. The property accepts an HTML fragment string as value. Note that the prefix will not appear in the final value when the form is submitted. 
 
 See also [`append`](#fields-common-append)
 
-### <a id="fields-common-title"></a>`title`
+### <a id="fields-common-title"></a>Field's title: the `title` property
 By default, JSON Form uses the `title` property defined in the schema as label for the generated input field. Set this property in the `form` section to override that of the schema element (or to define it if the schema does not).
 
 ---
@@ -633,13 +633,13 @@ Text input fields are linked to `string` properties in the schema. They may be u
 
 > Check [Selection fields](#fields-selection) if the `string` property defines an `enum` property.
 
-### <a id="fields-text"></a>`text`
+### <a id="fields-text"></a>Simple text: the `text` type
 JSON Form generates a `text` field by default for all schema properties of type `string` (save enumerations and colors). Not much to say about it, that's just a regular `<input type="text">` input field!
 
 ---
 [Back to top](#toc)
 
-### <a id="fields-password"></a>`password`
+### <a id="fields-password"></a>Gathering secrets: the `password` type
 If you need to gather a password, simply set the type of the form field's type to `password` to have JSON Form generate an `<input type="password">` input field.
 
 ```json
@@ -662,7 +662,7 @@ If you need to gather a password, simply set the type of the form field's type t
 ---
 [Back to top](#toc)
 
-### <a id="fields-textarea"></a>`textarea`
+### <a id="fields-textarea"></a>Large text: the `textarea` type
 The name says it all. Use `textarea` to generate a `<textarea>` field.
 
 ```json
@@ -685,11 +685,11 @@ The name says it all. Use `textarea` to generate a `<textarea>` field.
 ---
 [Back to top](#toc)
 
-### <a id="fields-wysihtml5"></a>`wysihtml5`
+### <a id="fields-wysihtml5"></a>HTML authoring input: the `wysihtml5` type
 
-### <a id="fields-ace"></a>`ace`
+### <a id="fields-ace"></a>Code (JavaScript, JSON...): the `ace` type
 
-### <a id="fields-color"></a>`color`
+### <a id="fields-color"></a>Color picker: the `color` type
 JSON Form generates a `color` input field by default for all schema properties of type `string` that also have a `format` property set to `color`.
 
 ```json
@@ -712,7 +712,7 @@ Internally, JSON Form uses the [Spectrum](http://bgrins.github.com/spectrum/) li
 ## <a id="fields-check"></a>Checkbox fields
 Checkbox fields are linked to `boolean` properties in the schema. They may also be linked to `array` properties whose items schema defines a list of possible values in an `enum` property.
 
-### <a id="fields-checkbox"></a>`checkbox`
+### <a id="fields-checkbox"></a>Boolean flag: the `checkbox` type
 JSON Form generates a `checkbox` field by default for all schema properties of type `boolean`. The default checkbox is kind of dull because it really displays a little checkbox. You'll probably want some way to define an inline message next to the checkbox for the user. Good news, that's precisely the purpose of the `inlinetitle` property.
 
 ```json
@@ -735,7 +735,7 @@ JSON Form generates a `checkbox` field by default for all schema properties of t
 ---
 [Back to top](#toc)
 
-### <a id="fields-checkboxes"></a>`checkboxes`
+### <a id="fields-checkboxes"></a>Multiple options: the `checkboxes` type
 If you need the user to select one or more options among a list of choices, the `checkboxes` form field is for your. It applies to an `array` property whose items schema explicitly defines a list of possible values in an `enum` property.
 
 If you want to replace the values that appear in the schema by more user-friendly values, simply define the mapping between the values and the option's label in a `titleMap` as in the following example.
@@ -803,13 +803,13 @@ The enumeration defined in the schema sets the list of values that your applicat
 }
 ```
 
-### <a id="fields-select"></a>`select`
+### <a id="fields-select"></a>Selection list: the `select` type
 JSON Form generates a `select` field by default for all schema properties of type `string` that define an enumeration list. See above for a typical example.
 
 ---
 [Back to top](#toc)
 
-### <a id="fields-radios"></a>`radios`
+### <a id="fields-radios"></a>A list of radio buttons: the `radios` type
 If you'd rather see the list of options rendered as radio buttons, use the `radios` type.
 
 ```json
@@ -836,7 +836,7 @@ If you'd rather see the list of options rendered as radio buttons, use the `radi
 ## <a id="fields-groups"></a>Groups of fields
 It is often convenient to group a set of fields together in a form to ease readability and thus improve the user experience. JSON Form provides a few types for that purpose.
 
-### <a id="fields-fieldset"></a>`fieldset`
+### <a id="fields-fieldset"></a>Set of fields: the `fieldset` type
 JSON Form generates a `fieldset` for all schema properties of type `object`, but you may also want to generate a fieldset without referencing a schema property at all. As you might expect from the name, a `fieldset` field simply produces a `<fieldset>` element in the resulting form.
 
 When set, the `expandable` boolean property tells JSON Form to render the fieldset's title and only expand the fieldset's section when the user clicks on it. This is typically useful for advanced options that users could skip on first read.
@@ -889,7 +889,7 @@ If you're using Bootstrap to style the resulting form, please note that it does 
 ---
 [Back to top](#toc)
 
-### <a id="fields-advancedfieldset"></a>`advancedfieldset`
+### <a id="fields-advancedfieldset"></a>Advanced options section: the `advancedfieldset` type
 The `advancedfieldset` type is a _shortcut_ type. It is the same thing as an expandable `fieldset` whose title is _Advanced settings_.
 
 ```json
@@ -919,7 +919,7 @@ The `advancedfieldset` type is a _shortcut_ type. It is the same thing as an exp
 ---
 [Back to top](#toc)
 
-### <a id="fields-authfieldset"></a>`authfieldset`
+### <a id="fields-authfieldset"></a>Authentication settings section: the `authfieldset` type
 The `authfieldset` type is a _shortcut_ type. It is the same thing as an expandable `fieldset` whose title is _Authentication settings_.
 
 ```json
@@ -949,7 +949,7 @@ The `authfieldset` type is a _shortcut_ type. It is the same thing as an expanda
 ---
 [Back to top](#toc)
 
-### <a id="fields-section"></a>`section`
+### <a id="fields-section"></a>Generic group: the `section` type
 From time to time, you'll want to group fields without generating a proper `<fieldset>`. This might be for styling purpose, or as a convenient way to define a tab in a [`tabarray`](#fields-tabarray). The generic `section` type generates a group of fields without title wrapped in a `<div>` element.
 
 ```json
@@ -988,7 +988,7 @@ From time to time, you'll want to group fields without generating a proper `<fie
 ---
 [Back to top](#toc)
 
-### <a id="fields-actions"></a>`actions`
+### <a id="fields-actions"></a>Group of buttons: the `actions` type
 To highlight the section that contains form [buttons](#fields-buttons), use the `actions` type to wrap button fields in a `<div class="form-actions">` container.
 
 ```json
@@ -1071,7 +1071,7 @@ That rule is illustrated in the example below:
 }
 ```
 
-### <a id="fields-array"></a>`array`
+### <a id="fields-array"></a>Generic array: the `array` type
 JSON Form generates an `array` by default for all properties of type `array` in the JSON Schema. For each array item, JSON Form generates the default form that follows the `items` property of the `array` in the JSON Schema.
 
 The above could simply be written as:
@@ -1091,7 +1091,7 @@ JSON Form creates a first array item in the generated form. That item cannot be 
 ---
 [Back to top](#toc)
 
-### <a id="fields-tabarray"></a>`tabarray`
+### <a id="fields-tabarray"></a>Arrays with tabs: the `tabarray` type
 Users quickly get lost with classic arrays when the number of fields per array item increases. When that happens, switching to a `tabarray` helps roll back to a situation where the list of array items appears as a list of tabs on the left and where only the selected tab is visible in details on the right.
 
 Switching to a `tabarray` is as easy as using the value `tabarray` instead of `array` in the `form` section of the JSON Form object.
@@ -1124,28 +1124,28 @@ Visually, the list of tabs on the left is the only thing that the users gets to 
 [Back to top](#toc)
 
 ## <a id="fields-alternative"></a>Alternative sections
-### <a id="fields-selectfieldset"></a>`selectfieldset`
+### <a id="fields-selectfieldset"></a>Alternative: the `selectfieldset` type
 
 ---
 [Back to top](#toc)
 
 ## <a id="fields-buttons"></a>Buttons
-### <a id="fields-submit"></a>`submit`
-### <a id="fields-button"></a>`button`
+### <a id="fields-submit"></a>Submit the form: the `submit` type
+### <a id="fields-button"></a>Action button: the `button` type
 
 ---
 [Back to top](#toc)
 
 ## <a id="fields-files"></a>File upload
-### <a id="fields-file"></a>`file`
-### <a id="fields-file-transloadit"></a>`file-transloadit`
+### <a id="fields-file"></a>Upload a file: the `file` type
+### <a id="fields-file-transloadit"></a>Upload a file with transloadit: the `file-transloadit` type
 
 ---
 [Back to top](#toc)
 
 ## <a id="fields-misc"></a>Miscellaneous fields
-### <a id="fields-help"></a>`help`
-### <a id="fields-hidden"></a>`hidden`
+### <a id="fields-help"></a>Guide users: the `help` type
+### <a id="fields-hidden"></a>Hidden form values: the `hidden` type
 
 ---
 [Back to top](#toc)
