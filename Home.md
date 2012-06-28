@@ -67,6 +67,10 @@ This wiki contains the documentation of the JSON Form Library.
     1. [Validation](#submission-validation)
     1. [Error reporting](#submission-error)
     1. [Accessing submitted values](#submission-values)
+1. [Label/Values templating](#templating)
+    1. [The `tpldata` property](#templating-tpldata)
+    1. [Add array item index with `{{idx}}`](#templating-idx)
+    1. [Use a field's value as tab legend with `{{value}}` and `valueInLegend`](#templating-value)
 1. [Extending JSON Form](#extending)
     1. [Field's _view_](#extending-view)
     1. [Binding to `onBeforeRender`](#extending-onbeforerender)
@@ -1124,7 +1128,10 @@ Visually, the list of tabs on the left is the only thing that the users gets to 
 [Back to top](#toc)
 
 ## <a id="fields-alternative"></a>Alternative sections
+A form may contain fields that only make sense when the user has made a certain choice. For instance, you may want to let the user choose between a _search by text_ and a _search by user name_, and adjust fields accordingly based on this choice. This is exactly what alternative sections are for.
+
 ### <a id="fields-selectfieldset"></a>Alternative: the `selectfieldset` type
+
 
 ---
 [Back to top](#toc)
@@ -1180,6 +1187,46 @@ Taking back the _friends_ example, here is how you could pass on the list of fri
   }
 }
 ```
+
+---
+[Back to top](#toc)
+
+# <a id="templating"></a>Label/Values templating
+Templating lets JSON Form expand tags in a template string before rendering using variables that are evaluated at runtime. If you've already read the [tab array](#fields-tabarray) section of this document, you've already encountered two useful template variables: `{{idx}}` and `{{value}}`. JSON Form also features a more generic form that lets you provide the mapping between variables and their values in the `tpldata` property of the JSON Form object.
+
+## <a id="templating-idx"></a>Add array item index with `{{idx}}`
+**TODO**
+
+## <a id="templating-value"></a>Use a field's value as tab legend with `{{value}}` and `valueInLegend`
+**TODO**
+
+## <a id="templating-tpldata"></a>The `tpldata` property
+The `tpldata` property of the JSON Form object lets you specify the mapping between variables and values for the templating system. In turn, it makes it possible to have form definitions such as:
+```json
+{
+  "schema": {
+    "age": {
+      "type": "integer",
+      "title": "Age"
+    }
+  },
+  "form": [
+    {
+      "key": "age",
+      "title": "{{user.name}'s age"
+    }
+  ],
+  "tpldata": {
+    "user": { "name": "tidoust" }
+  }
+}
+```
+
+The templating system follows the [Mustache](http://mustache.github.com/) syntax (although note it only accepts variables).
+
+> **When is templating useful?**
+> Templating is not _that useful_ when you control the JSON Form object from A to Z. You could typically already do the string replacement yourself, which would have the huge benefit to keep the JSON Form object relatively simple... Just do it if you can!
+> Templating is essentially useful when you'd like to use the same JSON Form object (save its "tpldata" property) in different contexts, e.g. for different locales, or when the JSON Form object is authored by some third-party service.
 
 ---
 [Back to top](#toc)
