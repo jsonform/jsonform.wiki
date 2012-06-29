@@ -1194,11 +1194,68 @@ Taking back the _friends_ example, here is how you could pass on the list of fri
 # <a id="templating"></a>Label/Values templating
 Templating lets JSON Form expand tags in a template string before rendering using variables that are evaluated at runtime. If you've already read the [tab array](#fields-tabarray) section of this document, you've already encountered two useful template variables: `{{idx}}` and `{{value}}`. JSON Form also features a more generic form that lets you provide the mapping between variables and their values in the `tpldata` property of the JSON Form object.
 
+The templating system follows the [Mustache](http://mustache.github.com/) syntax (although note it only accepts variables). Templating strings can be used in all string properties that will be rendered in the form, namely `title`, `description`, `legend`,`append`, `prepend`, `inlinetitle`, `default`, `helpvalue`, `value` as well as `titleMap` for enumerations.
+
 ## <a id="templating-idx"></a>Add array item index with `{{idx}}`
-**TODO**
+In arrays, `{{idx}}` gets replaced by the index of the array item, starting at 1.
+```json
+{
+  "schema": {
+    "thoughts": {
+      "type": "array",
+      "items": {
+        "title": "A thought",
+        "type": "string"
+      }
+    }
+  },
+  "form": [
+    {
+      "type": "array",
+      "items": [{
+        "key": "thoughts[]",
+        "title": "Thought number {{idx}}"
+      }]
+    }
+  ]
+}
+```
+First array field gets labeled _Thought number 1_ in the previous example, then _Thought number 2_ and so on.
 
 ## <a id="templating-value"></a>Use a field's value as tab legend with `{{value}}` and `valueInLegend`
-**TODO**
+The [tab array](#fields-tabarray) section already covers the ins and outs of the `{{value}}` property. It is restricted to direct children of `tabarray` fields for the time being. It gets replaced by the value of the first field that sets the `valueInLegend` flag in the descendants of the `tabarray` field (children, great-children, etc.). This is extremely useful to put a meaningful tab legend.
+```json
+{
+  schema: {
+    thoughts: {
+      type: 'array',
+      title: 'Thoughts',
+      items: {
+        type: 'string',
+        title: 'A thought'
+      }
+    }
+  },
+  form: [
+    {
+      type: 'tabarray',
+      items: [
+        {
+          type: 'fieldset',
+          legend: '{{idx}}. {{value}}',
+          items: [
+            {
+              key: 'thoughts[]',
+              title: 'Thought {{idx}}',
+              valueInLegend: true
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
+```
 
 ## <a id="templating-tpldata"></a>The `tpldata` property
 The `tpldata` property of the JSON Form object lets you specify the mapping between variables and values for the templating system. In turn, it makes it possible to have form definitions such as:
@@ -1222,11 +1279,11 @@ The `tpldata` property of the JSON Form object lets you specify the mapping betw
 }
 ```
 
-The templating system follows the [Mustache](http://mustache.github.com/) syntax (although note it only accepts variables).
+JSON Form applies the data in `tpldata` to the values defined in the `schema` and `form` sections before rendering. In the above example, the title of the resulting age field would be _tidoust's age_.
 
 > **When is templating useful?**
 > Templating is not _that useful_ when you control the JSON Form object from A to Z. You could typically already do the string replacement yourself, which would have the huge benefit to keep the JSON Form object relatively simple... Just do it if you can!
-> Templating is essentially useful when you'd like to use the same JSON Form object (save its "tpldata" property) in different contexts, e.g. for different locales, or when the JSON Form object is authored by some third-party service.
+> Templating is essentially useful when you'd like to use the same JSON Form object (save its "tpldata" property) in different contexts, e.g. for customization purpose or for different locales.
 
 ---
 [Back to top](#toc)
