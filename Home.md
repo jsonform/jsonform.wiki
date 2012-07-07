@@ -77,12 +77,13 @@ This wiki contains the documentation of the JSON Form Library.
     1. [Add array item index with `{{idx}}`](#templating-idx)
     1. [Use a field's value as tab legend with `{{value}}` and `valueInLegend`](#templating-value)
     1. [Reference the value of another field with `{{values.xxx}}`](#templating-values)
-1. [Extending JSON Form](#extending)
+1. [Extending JSON Form with your own fields](#extending)
     1. [Field's _view_](#extending-view)
-    1. [Binding to `onBeforeRender` events](#extending-onbeforerender)
-    1. [Binding to `onInsert` events](#extending-oninsert)
-    1. [Binding to `onClick` events](#extending-onclick)
-    1. [Binding to `onChange` events](#extending-onchange)
+    1. [Adjusting parameters before the field gets rendered: the `onBeforeRender` function](#extending-onbeforerender)
+    1. [Adding event handlers once the field has been created: the `onInsert` function](#extending-oninsert)
+1. [Using event handlers to react on fields updates in real time](#events)
+    1. [Binding to `onClick` events](#events-onclick)
+    1. [Binding to `onChange` events](#events-onchange)
 1. [Using previously submitted values to initialize a form](#previous)
 1. [Examples](#examples)
 1. [Dependencies](#deps)
@@ -1418,6 +1419,7 @@ The `hidden` field lets you pass some value to the submitted object without disp
 
 # <a id="submission"></a>Form submission
 The form gets submitted when the user clicks the _submit_ button (so don't forget to include one... see [Submit the form: the `submit` type](#fields-submit)). Upon submission, JSON Form:
+
 1. retrieves all fields values
 1. creates the result object from submitted values based on the schema
 1. runs the validator if it is available to check constraints
@@ -1664,12 +1666,64 @@ JSON Form applies the data in `tpldata` to the values defined in the `schema` an
 ---
 [Back to top](#toc)
 
-# <a id="extending"></a>Extending JSON Form
+# <a id="extending"></a>Extending JSON Form with your own fields
+No need to run away and start again from scratch if you need some new type of field that is not yet featured in JSON Form. You can extend JSON Form to suit your needs with just a few lines of code!
+
+Fields in JSON Form are defined and exposed in the `JSONForm.fieldTypes` object. To create a new type of field:
+
+1. create the field's _view_
+1. extend the `JSONForm.fieldTypes` with a new property whose name is the type you want to create with the field's view as value.
+1. go ahead and use the new type in the `form` section of your JSON Form object. That's it, it should work!
+
+Here is a short example that creates an `htmlsnippet` type of field that lets you inject arbitrary HTML in between two fields in a form:
+```javascript
+JSONForm.fieldTypes['htmlsnippet'] = {
+  template: '<%=node.value%>'
+};
+```
+
+```json
+{
+  "schema": {...},
+  "form": [
+    {
+      "type": "htmlsnippet",
+      "value": "<strong>Aarrr!</strong>"
+    }
+  ]
+}
+```
+
 ## <a id="extending-view"></a>Field's view
-## <a id="extending-onbeforerender"></a>Binding to `onBeforeRender` events
-## <a id="extending-oninsert"></a>Binding to `onInsert` events
-## <a id="extending-onclick"></a>Binding to `onClick` events
-## <a id="extending-onchange"></a>Binding to `onChange` events
+The most difficult part is of course to design the field in itself. The typical definition of a field's view is given by the code snippet below:
+```javascript
+var view = {
+  template: '<div id="<%=node.id%>"></div>',
+  fieldtemplate: (true || false),
+  inputfield: (true || false || undefined),
+  array: (true || false || undefined),
+  getElement: function (el) {
+    // Return the root element created by the field
+    // (el is the DOM element whose id is node.id,
+    // this function is only useful when el is not the root
+    // element in the field's template)
+    return $(el).parent().get(0);
+  },
+  onBeforeRender: function (data, node) {
+    // Adjust data before rendering if needed
+  },
+  onInsert: function (evt, node) {
+    // Bind event handlers if needed
+  }
+};
+```
+
+## <a id="extending-onbeforerender"></a>Adjusting parameters before the field gets rendered: the `onBeforeRender` function
+## <a id="extending-oninsert"></a>Adding event handlers once the field has been created: the `onInsert` function
+
+# <a id="events"></a>Using event handlers to react on fields updates in real time
+## <a id="events-onclick"></a>Binding to `onClick` events
+## <a id="events-onchange"></a>Binding to `onChange` events
 
 
 ---
