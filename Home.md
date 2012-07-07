@@ -34,7 +34,7 @@ This wiki contains the documentation of the JSON Form Library.
         1. [Simple text: the `text` type](#fields-text)
         1. [Gathering secrets: the `password` type](#fields-password)
         1. [Large text: the `textarea` type](#fields-textarea)
-        1. [HTML authoring input: the `wysihtml5` type](#fields-wysihtml5)
+<!--        1. [HTML authoring input: the `wysihtml5` type](#fields-wysihtml5) -->
         1. [Code (JavaScript, JSON...): the `ace` type](#fields-ace)
         1. [Color picker: the `color` type](#fields-color)
     1. [Checkbox fields](#fields-check)
@@ -714,9 +714,45 @@ The name says it all. Use `textarea` to generate a `<textarea>` field.
 ---
 [Back to top](#toc)
 
+<!--
 ### <a id="fields-wysihtml5"></a>HTML authoring input: the `wysihtml5` type
+*TODO: explain how to load the library and make it work
+-->
 
 ### <a id="fields-ace"></a>Code (JavaScript, JSON...): the `ace` type
+[Ace](http://ace.ajax.org/) is a standalone code editor written in JavaScript. It supports many languages. Use the `ace` field to generate a field that features an Ace editor. The corresponding Ace files (mode and/or theme) must be available for this to work properly. The [deps/opt/ace](https://github.com/joshfire/jsonform/tree/master/deps/opt/ace) folder contains a minimal set of files from ACE to render a JavaScript or a JSON input field. These files are copied over from the [src-noconflict](https://github.com/ajaxorg/ace-builds/blob/master/src-noconflict) github folder of the Ace project.
+
+>Note: the code of the `ace.js` needs to be encapsulated in `(function(require,define,requirejs) {...})(undefined,undefined,undefined);` before it may be used within JSON Form. Mode and theme files may be used directly within JSON Form.
+
+```json
+{
+  "schema": {
+    "code": {
+      "type": "string",
+      "title": "Some JSON"
+    }
+  },
+  "form": [
+    {
+      "key": "code",
+      "type": "ace",
+      "aceMode": "json",
+      "aceTheme": "twilight",
+      "width": "100%",
+      "height": "200px"
+    }
+  ]
+}
+```
+
+The `aceMode` property sets the input mode. The corresponding mode file must be loaded for this to succeed.
+
+The `aceTheme` property sets the theme. The corresponding theme file must be available for download in the same folder as the `ace.js` file. The theme is optional, default theme is `twilight`.
+
+The `width` and `height` properties let you control the dimensions of the input field.
+
+---
+[Back to top](#toc)
 
 ### <a id="fields-color"></a>Color picker: the `color` type
 JSON Form generates a `color` input field by default for all schema properties of type `string` that also have a `format` property set to `color`.
@@ -1649,6 +1685,7 @@ At a minimum, the JSON Form library depends on:
 - The [Underscore.js](http://documentcloud.github.com/underscore/) utility belt, v1.2.3 or above
 
 The JSON Form library may require further libraries, depending on the features you need for the forms you need to render. In particular:
+- [ACE](http://ace.ajax.org/) is needed to render rich text input fields. The [deps/opt/ace](https://github.com/joshfire/jsonform/tree/master/deps/opt/ace) folder contains a minimal set of files from ACE to render a JSON input field. Beware that the code of `ace.js` needs to be encapsulated in `(function(require,define,requirejs) {...})(undefined,undefined,undefined);` before it may be used within JSON Form.
 - [Bootstrap](http://twitter.github.com/bootstrap/) v2.0.3 or above is more or less needed (unless you enjoy ugly forms, that is) if you don't provide your own styles. JSON Form only needs the `bootstrap.css` file.
 - The [JSON Schema Validator](https://github.com/garycourt/JSV) is used to detect and report validation errors upon form submission. The [deps/opt](https://github.com/joshfire/jsonform/tree/master/deps/opt) folder contains a "build" of the JSON Schema Validator for use in JSON Form.
 - [Bootstrap Dropdowns](http://twitter.github.com/bootstrap/javascript.html#dropdowns) v2.0.3 or above is needed for `imageselect` fields.
@@ -1663,7 +1700,7 @@ All of these libraries are in the [deps](https://github.com/joshfire/jsonform/tr
 # <a id="license"></a>License
 The JSON Form library is available under the [MIT license](https://raw.github.com/joshfire/jsonform/master/LICENSE).
 
-All the libraries that JSON Form may depend on are licensed under the MIT license, except for the JSON Schema Validator, licensed under the BSD 3 Clause license.
+All the libraries that JSON Form may depend on are licensed under the MIT license, except for the JSON Schema Validator, licensed under the BSD 3 Clause license and the ACE editor licensed under the Mozilla tri-license (MPL/GPL/LGPL).
 
 
 ---
