@@ -34,7 +34,9 @@ This wiki contains the documentation of the JSON Form Library.
         1. [Simple text: the `text` type](#fields-text)
         1. [Gathering secrets: the `password` type](#fields-password)
         1. [Large text: the `textarea` type](#fields-textarea)
-<!--        1. [HTML authoring input: the `wysihtml5` type](#fields-wysihtml5) -->
+<!--
+        1. [HTML authoring input: the `wysihtml5` type](#fields-wysihtml5)
+-->
         1. [Code (JavaScript, JSON...): the `ace` type](#fields-ace)
         1. [Color picker: the `color` type](#fields-color)
     1. [Checkbox fields](#fields-check)
@@ -58,9 +60,11 @@ This wiki contains the documentation of the JSON Form Library.
     1. [Buttons](#fields-buttons)
         1. [Submit the form: the `submit` type](#fields-submit)
         1. [Action button: the `button` type](#fields-button)
-    1. [File upload](#fields-files)
+<!--
+        1. [File upload](#fields-files)
         1. [Upload a file: the `file` type](#fields-file)
         1. [Upload a file with transloadit: the `file-transloadit` type](#fields-file-transloadit)
+-->
     1. [Miscellaneous fields](#fields-misc)
         1. [Guide users: the `help` type](#fields-help)
         1. [Hidden form values: the `hidden` type](#fields-hidden)
@@ -80,7 +84,6 @@ This wiki contains the documentation of the JSON Form Library.
     1. [Binding to `onClick` events](#extending-onclick)
     1. [Binding to `onChange` events](#extending-onchange)
 1. [Using previously submitted values to initialize a form](#previous)
-1. [JSON Form options](#options)
 1. [Examples](#examples)
 1. [Dependencies](#deps)
 1. [License](#license)
@@ -1350,12 +1353,12 @@ For other buttons, use the `button` type. Note that generic buttons do not trigg
 ---
 [Back to top](#toc)
 
+<!--
 ## <a id="fields-files"></a>File upload
 ### <a id="fields-file"></a>Upload a file: the `file` type
 ### <a id="fields-file-transloadit"></a>Upload a file with transloadit: the `file-transloadit` type
 
----
-[Back to top](#toc)
+-->
 
 ## <a id="fields-misc"></a>Miscellaneous fields
 JSON Form includes a couple of fields that do not quite fall in any category.
@@ -1668,11 +1671,6 @@ JSON Form applies the data in `tpldata` to the values defined in the `schema` an
 ## <a id="extending-onclick"></a>Binding to `onClick` events
 ## <a id="extending-onchange"></a>Binding to `onChange` events
 
-
----
-[Back to top](#toc)
-
-# <a id="options"></a>JSON Form options
 
 ---
 [Back to top](#toc)
