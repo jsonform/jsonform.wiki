@@ -633,7 +633,7 @@ Most fields (except [groups of fields](#fields-groups)) react to a few common pr
 }
 ```
 
-### <a id="fields-common-append"></a>`append`
+### <a id="fields-common-append"></a>Append a message to a field: the `append` property
 Use this property to insert a suffix after the generated form input. The property accepts an HTML fragment string as value. Note that the suffix is not appended to the final value when the form is submitted. 
 
 See also [`prepend`](#fields-common-prepend)
