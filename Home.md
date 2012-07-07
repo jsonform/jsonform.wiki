@@ -1379,9 +1379,88 @@ The `hidden` field lets you pass some value to the submitted object without disp
 [Back to top](#toc)
 
 # <a id="submission"></a>Form submission
+The form gets submitted when the user clicks the _submit_ button (so don't forget to include one... see [Submit the form: the `submit` type](#fields-submit)). Upon submission, JSON Form:
+1. retrieves all fields values
+1. creates the result object from submitted values based on the schema
+1. runs the validator if it is available to check constraints
+1. highlights potential errors in the form next to the problematic fields
+1. reports potential errors and/or passes the result object to the caller
+
+Steps 3 and 4 are optional.
+
 ## <a id="submission-validation"></a>Validation
+Validation of the values entered by the user relies on the [JSON Schema Validator](https://github.com/garycourt/JSV) library which must be loaded if validation is to be enabled.
+
+Validation is enabled by default. To disable validation, set the `validate` property of the JSON Form object to `false`, as in:
+```json
+{
+  "schema": {...},
+  "form": [...],
+  "validate": false
+}
+```
+
+The JSON Schema Validator checks all the constraints expressed in the schema (data type, format, maximum length, number of items...) and reports errors accordingly in an array. Each error basically looks like:
+```json
+{
+  "uri": "urn:uuid:1a52a47d-4c69-4d56-94af-4a8afeabaf73#/text",
+  "schemaUri": "urn:uuid:50fae450-67b1-499a-89d8-9d5d2c2d3522#/properties/text",
+  "attribute": "maxLength",
+  "message": "String is greater than the required maximum length",
+  "details": 2
+}
+```
+
+Unless you want to override the default error reporting mechanism, you should not really need to care about the meaning of the above error properties. Refer to the JSON Schema Validator documentation if you need more details.
+
 ## <a id="submission-error"></a>Error reporting
+JSON Form highlights errors automatically next to problematic fields, with an error message that tells user why the entered values are wrong.
+
+If you want to override the default behavior, append a `displayErrors` function to the JSON Form object. This may be useful to translate error messages (errors reported by the validator are in English) or to clarify cryptic ones.
+
+```javascript
+var formObject = {
+  "schema": {...},
+  "form": [...],
+  "displayErrors": function (errors, formElt) {
+    for (var i=0; i<errors.length; i++) {
+      errors[i].message = "Avast! Ye best be fixin' that field!";
+    }
+    formElt.jsonFormErrors(errors, formObject);
+  }
+};
+```
+
 ## <a id="submission-values"></a>Accessing submitted values
+JSON Form calls the `onSubmitValid` callback function with the result object generated from the submitted values when the form is submitted and when the validation did not report any error.
+
+```javascript
+var formObject = {
+  "schema": {...},
+  "form": [...],
+  "onSubmitValid": function (values) {
+    // "values" follows the schema, yeepee!
+    console.log(values);
+  }
+};
+```
+
+If you would like to report a global error message to the user when submitted values are incorrect, use the `onSubmit` function that gets called no matter what once the validation is over.
+
+```javascript
+var formObject = {
+  "schema": {...},
+  "form": [...],
+  "onSubmit": function (errors, values) {
+    if (errors) {
+      alert('Check the form for invalid values!');
+      return;
+    }
+    // "values" follows the schema, yeepee!
+    console.log(values);
+  }
+};
+```
 
 ---
 [Back to top](#toc)
