@@ -1466,9 +1466,9 @@ var formObject = {
 [Back to top](#toc)
 
 # <a id="previous"></a>Using previously submitted values to initialize a form
-Gathering user input is great but that's seldom something you'll do once and for all. Whether it is to fix some value, adjust settings or simply because you can, you'll most probably want to allow your users to get back to a form that they previously submitted and change some values.
+Gathering user input is great but that's seldom something you'll do once and for all. Whether it is to fix some value, adjust settings or simply because you can, you'll most probably want to let your users get back to a form that they previously submitted to change some values.
 
-In order to enable that possibility, there needs to be some way to initialize a form with previously submitted values. There's a JSON Form property for that, it's called `value`. Simply set that property to the object generated when the form was previously submitted, and JSON Form will initialize the form accordingly.
+To make that possible, there needs to be some way to initialize a form with previously submitted values. Luckily, there's a JSON Form property for that: it's called `value`. Simply set that property to the JSON Form object with the object generated when the form was previously submitted, and JSON Form will initialize the form accordingly.
 
 Taking back the _friends_ example, here is how you could pass on the list of friends that JSON Form might have generated when the form was submitted:
 ```json
@@ -1558,7 +1558,42 @@ The [tab array](#fields-tabarray) section already covers the ins and outs of the
 ```
 
 ## <a id="templating-values"></a>Reference the value of another field with `{{values.xxx}}`
+The `{{values.xxx}}` can be used in `value` properties to initialize a field to the value of another field. This could be useful when using a set of values to initialize a form. For instance, let's suppose we already know the first and last name of the user, we may want to ask him to enter a more complete form that asks for his full name for display purpose among other things. This full name could be initialized to the concatenation of the user's first name and last name.
 
+```json
+{
+  "schema": {
+    "firstname": {
+      "type": "string",
+      "title": "First name"
+    },
+    "lastname": {
+      "type": "string",
+      "title": "Last name"
+    },
+    "fullname": {
+      "type": "string",
+      "title": "Full name"
+    }
+  },
+  "form": [
+    "firstname",
+    "lastname",
+    {
+      "key": "fullname",
+      "value": "{{values.firstname}} {{values.lastname}}"
+    }
+  ],
+  "value": {
+    "firstname": "François",
+    "lastname": "Daoust"
+  }
+}
+```
+
+>Note: the part after `values.` is a key reference, and may point to a nested property if needed, e.g. `values.user.lastname`.
+
+>Note: the `{{values.xx}}` variables get replaced when the form is initialized. In particular, they are not re-evaluated when the user modifies the referenced field's value.
 
 ## <a id="templating-tpldata"></a>The `tpldata` property
 The `tpldata` property of the JSON Form object lets you specify the mapping between variables and values for the templating system. In turn, it makes it possible to have form definitions such as:
