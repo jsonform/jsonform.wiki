@@ -78,14 +78,13 @@ This wiki contains the documentation of the JSON Form Library.
     1. [Use a field's value as tab legend with `{{value}}` and `valueInLegend`](#templating-value)
     1. [Reference the value of another field with `{{values.xxx}}`](#templating-values)
 1. [Extending JSON Form with your own fields](#extending)
-    1. [Field's _view_](#extending-view)
+    1. [Field's _view_ definition](#extending-view)
+    1. [The default template data object](#extending-data)
     1. [Adjusting parameters before the field gets rendered: the `onBeforeRender` function](#extending-onbeforerender)
     1. [Adding event handlers once the field has been created: the `onInsert` function](#extending-oninsert)
+    1. [Creating a container field: the `childTemplate` property](#extending-container)
 1. [Using event handlers to react on fields updates in real time](#events)
-    1. [Binding to `onClick` events](#events-onclick)
-    1. [Binding to `onChange` events](#events-onchange)
 1. [Using previously submitted values to initialize a form](#previous)
-1. [Examples](#examples)
 1. [Dependencies](#deps)
 1. [License](#license)
 
@@ -1349,7 +1348,7 @@ The `submit` field produces a button that submits the form when clicked.
 The generated button has the call `btn-primary` which makes the button blue by default if you're using Bootstrap styles.
 
 ### <a id="fields-button"></a>Action button: the `button` type
-For other buttons, use the `button` type. Note that generic buttons do not trigger any action when clicked unless you set some event handler. See [Binding to `onClick` events](#extending-onclick) for more info.
+For other buttons, use the `button` type. Note that generic buttons do not trigger any action when clicked unless you set some event handler. See [Using event handlers to react on fields updates in real time](#events) for more info.
 
 ---
 [Back to top](#toc)
@@ -1694,42 +1693,193 @@ JSONForm.fieldTypes['htmlsnippet'] = {
 }
 ```
 
-## <a id="extending-view"></a>Field's view
-The most difficult part is of course to design the field in itself. The typical definition of a field's view is given by the code snippet below:
+---
+[Back to top](#toc)
+
+## <a id="extending-view"></a>Field's view definition
+The most difficult part is of course to design the field in itself. Fields views follow the following structure:
+
 ```javascript
 var view = {
-  template: '<div id="<%=node.id%>"></div>',
-  fieldtemplate: (true || false),
+  // The template describes the HTML that the field will generate.
+  // It uses Underscore.js templates.
+  template: '<div><div id="<%=node.id%>"><%=value%></div></div>',
+
+  // Set the inputfield flag when the field is a real input field
+  // that produces a value. Set the array flag when it creates an
+  // array of fields. Both flags are mutually exclusive.
+  // Do not set any of these flags for containers and other types
+  // of fields.
   inputfield: (true || false || undefined),
   array: (true || false || undefined),
+
+  // Most real input fields should set this flag that wraps the
+  // generated content into the HTML code needed to report errors
+  fieldtemplate: (true || false),
+
+  // Return the root element created by the field
+  // (el is the DOM element whose id is node.id,
+  // this function is only useful when el is not the root
+  // element in the field's template)
   getElement: function (el) {
-    // Return the root element created by the field
-    // (el is the DOM element whose id is node.id,
-    // this function is only useful when el is not the root
-    // element in the field's template)
+    // Adjust the following based on your template. In this example
+    // there is an additional <div> so we need to go one level up.
     return $(el).parent().get(0);
   },
-  onBeforeRender: function (data, node) {
-    // Adjust data before rendering if needed
-  },
-  onInsert: function (evt, node) {
-    // Bind event handlers if needed
-  }
+
+  // This is where you can complete the data that will be used
+  // to run the template string
+  onBeforeRender: function (data, node) {},
+
+  // This is where you can enhance the generated HTML by adding
+  // event handlers if needed
+  onInsert: function (evt, node) {}
 };
 ```
 
-## <a id="extending-onbeforerender"></a>Adjusting parameters before the field gets rendered: the `onBeforeRender` function
-## <a id="extending-oninsert"></a>Adding event handlers once the field has been created: the `onInsert` function
+In a few words, a field is defined as an HTML template that follows [Underscore.js template conventions](http://underscorejs.org/#template). The [data object](#extending-data) that gets passed to this template is described below and may be extended in the `onBeforeRender` function. A couple of flags tell JSON Form whether the field will create a _value_, an _array_ or something (e.g. a container or a field that only contains textual information). Event handlers may be bound to the created DOM element once created in the `onInsert` function.
 
-# <a id="events"></a>Using event handlers to react on fields updates in real time
-## <a id="events-onclick"></a>Binding to `onClick` events
-## <a id="events-onchange"></a>Binding to `onChange` events
-
+The `template` property is the only required property. It must create a **root** element.
+```javascript
+var wrong = '<p>First paragraph</p><p>Second paragraph</p>';
+var good = '<div><p>First paragraph</p><p>Second paragraph</p></div>';
+```
 
 ---
 [Back to top](#toc)
 
-# <a id="examples"></a>Examples
+## <a id="extending-data"></a>The default template data object
+By default, JSON Form generates and passes the following data object to create the HTML from the template string. Actual values obviously depend on the element that is being rendered. 
+
+```javascript
+var data = {
+  // The form element that describes the field in the form section,
+  // with all its properties.
+  elt: {},
+
+  // The definition of the underlying property in the schema
+  // if the field references one (only set for real input fields)
+  schema: {},
+
+  // The "node" that describes the resulting field in form that is
+  // being generated. Most useful properties are listed here.
+  node: {
+    id: '',     // The ID of the field
+    title: '',  // The field's title
+    legend: '', // The field's legend
+    name: '',   // The name of the input field (for real input fields)
+    value: ''   // The initial value (may be null or undefined)
+  },
+
+  // The initial value of the field. Same as node.value except "value"
+  // is an empty string when node.value is null or undefined
+  value: '',
+
+  // Helper function to escape a string for use as attribute value
+  escape: function (val) {}
+};
+```
+
+If you wonder how to use these values, just check the template definition of existing fields in [the source code of JSON Form](https://github.com/joshfire/jsonform/blob/master/lib/jsonform.js)
+
+---
+[Back to top](#toc)
+
+## <a id="extending-onbeforerender"></a>Adjusting parameters before the field gets rendered: the `onBeforeRender` function
+The default template data object may not be enough to create an advanced field. Use the `onBeforeRender` function to extend the data object. That function gets called right before the generation of the HTML (provided it exists, that is).
+
+The function receives the default template data object as first parameter and the form node that represents the field internally. Explaining the ins and outs of the `formNode` class is out of scope for this documentation, I'm afraid, but digging up the code a bit should get you started relatively quickly if you need to use the representation of the form that JSON Form maintains internally for some reason.
+
+```javascript
+var view = {
+  template: '<div id="<%=node.id%>"><%=myvalue%></div>',
+  onBeforeRender: function (data, node) {
+    // Compute the value of "myvalue" here
+    data.myvalue = "Hey, thanks for reading!";
+  }
+};
+```
+
+---
+[Back to top](#toc)
+
+## <a id="extending-oninsert"></a>Adding event handlers once the field has been created: the `onInsert` function
+JSON Form inserts the generated HTML in the DOM at the right position in the form and calls `onInsert` once done. This lets you enhance the created element, typically by binding event handlers to the newly created elements as needed.
+
+The `onInsert` function receives an event object as first parameter, which is mostly there for historical reasons and should be viewed as deprecated, and the form node that represents the field internally (same object as for `onBeforeRender`). You may use `node.el` to access the root DOM element that the field created.
+
+```
+var view = {
+  template: '<div id="<%=node.id%>"><a>Talk to me</a></div>',
+  onInsert: function (evt, node) {
+    $('a', node.el).click(function () {
+      alert('Ni!');
+    });
+  }
+};
+```
+
+---
+[Back to top](#toc)
+
+## <a id="extending-container"></a>Creating a container field: the `childTemplate` property
+Container fields have children that generate additional HTML code (each child may potentially generate a complete sub-form on its own through nesting). JSON Form automatically generates the HTML of the children and makes the concatenation available to the container in the `children` property of the template data object.
+
+```javascript
+var view: {
+  template: '<div><p>I can haz children.</p><%=children%></div>'
+};
+```
+
+If you need to wrap the HTML a child generates into some HTML code, define a `childTemplate` function. That function will receive the HTML generated by each child.
+
+```javascript
+var view: {
+  template: '<ul><%=children%></ul>',
+  childTemplate: function (inner) {
+    return '<li>' + inner + '</li>';
+  }
+};
+```
+
+---
+[Back to top](#toc)
+
+# <a id="events"></a>Using event handlers to react on fields updates in real time
+Throughout the documentation, we've sticked to a purely declarative `form` definition, which more or less justifies the name of the library (**JSON** Form). Events are an exception to the rule. If you'd like to follow how a field gets updated, add an `onClick` or an `onChange` handler to the field's element definition in the JSON Form object and you should receive the events as they get triggered.
+
+This is particularly useful to set behavior to generic buttons.
+
+```javascript
+var jsonform = {
+  "schema": {
+    "text": {
+      "type": "string",
+      "title": "Text"
+    }
+  },
+  "form": [
+    {
+      "key": "text",
+      "onChange": function (evt) {
+        var value = $(evt.target).val();
+        if (value) alert(value);
+      }
+    },
+    {
+      "type": "button",
+      "title": "Click me",
+      "onClick": function (evt) {
+        evt.preventDefault();
+        alert('Thank you!');        
+      }
+    }
+  ]
+}
+```
+
+---
+[Back to top](#toc)
 
 # <a id="deps"></a>Dependencies
 At a minimum, the JSON Form library depends on:
