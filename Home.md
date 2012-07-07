@@ -82,7 +82,6 @@ This wiki contains the documentation of the JSON Form Library.
 1. [Using previously submitted values to initialize a form](#previous)
 1. [JSON Form options](#options)
 1. [Examples](#examples)
-1. [References](#references)
 1. [Dependencies](#deps)
 1. [License](#license)
 
@@ -1643,7 +1642,6 @@ JSON Form applies the data in `tpldata` to the values defined in the `schema` an
 [Back to top](#toc)
 
 # <a id="examples"></a>Examples
-# <a id="references"></a>References
 
 # <a id="deps"></a>Dependencies
 At a minimum, the JSON Form library depends on:
