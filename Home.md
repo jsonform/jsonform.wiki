@@ -1235,9 +1235,53 @@ On top of the tab index, you can use the value of one of the children as legend 
 [Back to top](#toc)
 
 ## <a id="fields-alternative"></a>Alternative sections
-A form may contain fields that only make sense when the user has made a certain choice. For instance, you may want to let the user choose between a _search by text_ and a _search by user name_, and adjust fields accordingly based on this choice. This is exactly what alternative sections are for.
+A form may contain fields that only make sense when the user has made a certain choice. For instance, you may want to let the user choose between a _search by text_ and a _search by category_, and adjust fields accordingly based on this choice. This is exactly what alternative sections are for.
 
 ### <a id="fields-selectfieldset"></a>Alternative: the `selectfieldset` type
+When it encounters a `selectefieldset`, JSON Form creates a select field whose options are the `legend` properties of the field's children. It renders the children associated with the selected option.
+
+```json
+{
+  "schema": {
+    "text": {
+      "type": "string",
+      "title": "Text"
+    },
+    "category": {
+      "type": "string",
+      "title": "Category",
+      "enum": [
+        "Geography",
+        "Entertainment",
+        "History",
+        "Arts",
+        "Science",
+        "Sports"
+      ]
+    }
+  },
+  "form": [
+    {
+      "type": "selectfieldset",
+      "title": "Make a choice",
+      "items": [
+        {
+          "key": "text",
+          "legend": "Search by text"
+        },
+        {
+          "key": "category",
+          "legend": "Search by category"
+        }
+      ]
+    }
+  ]
+}
+```
+
+If you need to render more than one field per choice, simply wrap the definition of the choice in a `section` fieldset whose items are the fields to render.
+
+> Note that alternative sections are a purely visual effect. In particular, the choice is not defined in the schema and thus not passed around when the form is submitted. This may change in a future version of JSON Form.
 
 
 ---
