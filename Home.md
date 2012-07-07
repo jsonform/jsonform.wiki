@@ -75,8 +75,10 @@ This wiki contains the documentation of the JSON Form Library.
     1. [Reference the value of another field with `{{values.xxx}}`](#templating-values)
 1. [Extending JSON Form](#extending)
     1. [Field's _view_](#extending-view)
-    1. [Binding to `onBeforeRender`](#extending-onbeforerender)
-    1. [Binding to `onInsert`](#extending-oninsert)
+    1. [Binding to `onBeforeRender` events](#extending-onbeforerender)
+    1. [Binding to `onInsert` events](#extending-oninsert)
+    1. [Binding to `onClick` events](#extending-onclick)
+    1. [Binding to `onChange` events](#extending-onchange)
 1. [Using previously submitted values to initialize a form](#previous)
 1. [JSON Form options](#options)
 1. [Examples](#examples)
@@ -1288,8 +1290,27 @@ If you need to render more than one field per choice, simply wrap the definition
 [Back to top](#toc)
 
 ## <a id="fields-buttons"></a>Buttons
+No buttons, no submission, so you'd better include at least a `submit` button in the `form` section of the JSON Form object.
+
 ### <a id="fields-submit"></a>Submit the form: the `submit` type
+The `submit` field produces a button that submits the form when clicked.
+```json
+{
+  "schema": {...},
+  "form": [
+    "*",
+    {
+      "type": "submit",
+      "title": "OK Go - This Too Shall Pass"
+    }    
+  ]
+}
+```
+
+The generated button has the call `btn-primary` which makes the button blue by default if you're using Bootstrap styles.
+
 ### <a id="fields-button"></a>Action button: the `button` type
+For other buttons, use the `button` type. Note that generic buttons do not trigger any action when clicked unless you set some event handler. See [Binding to `onClick` events](#extending-onclick) for more info.
 
 ---
 [Back to top](#toc)
@@ -1302,8 +1323,57 @@ If you need to render more than one field per choice, simply wrap the definition
 [Back to top](#toc)
 
 ## <a id="fields-misc"></a>Miscellaneous fields
+JSON Form includes a couple of fields that do not quite fall in any category.
+
 ### <a id="fields-help"></a>Guide users: the `help` type
+The `help` field lets you write down some message to guide the user in between two fields. The message to display needs to be specified in a `helpvalue` property. HTML tags are interpreted.
+
+```json
+{
+  "schema": {...},
+  "form": [
+    "*",
+    {
+      "type": "help",
+      "helpvalue": "<strong>Click on <em>Submit</em></strong> when you're done"
+    },
+    {
+      "type": "submit",
+      "title": "Submit"
+    }
+  ]
+}
+```
+
 ### <a id="fields-hidden"></a>Hidden form values: the `hidden` type
+The `hidden` field lets you pass some value to the submitted object without displaying that value to the user.
+
+```json
+{
+  "schema": {
+    "apikey": {
+      "type": "string",
+      "title": "API key",
+      "default": "supercalifragilisticexpialidocious"
+    },
+    "text": {
+      "type": "string",
+      "title": "Search string"
+    }
+  },
+  "form": [
+    {
+      "key": "apikey",
+      "type": "hidden"
+    },
+    "text",
+    {
+      "type": "submit",
+      "title": "Search"
+    }
+  ]
+}
+```
 
 ---
 [Back to top](#toc)
@@ -1444,8 +1514,11 @@ JSON Form applies the data in `tpldata` to the values defined in the `schema` an
 
 # <a id="extending"></a>Extending JSON Form
 ## <a id="extending-view"></a>Field's view
-## <a id="extending-onbeforerender"></a>Binding to onBeforeRender
-## <a id="extending-oninsert"></a>Binding to onInsert
+## <a id="extending-onbeforerender"></a>Binding to `onBeforeRender` events
+## <a id="extending-oninsert"></a>Binding to `onInsert` events
+## <a id="extending-onclick"></a>Binding to `onClick` events
+## <a id="extending-onchange"></a>Binding to `onChange` events
+
 
 ---
 [Back to top](#toc)
