@@ -626,7 +626,8 @@ Most fields (except [groups of fields](#fields-groups)) react to a few common pr
       "htmlClass": "usermood"
     }
   ]
-}```
+}
+```
 
 ### <a id="fields-common-append"></a>`append`
 Use this property to insert a suffix after the generated form input. The property accepts an HTML fragment string as value. Note that the suffix is not appended to the final value when the form is submitted. 
@@ -899,6 +900,14 @@ The image selector lets the user pick up an image in a list. Internally, the ima
 }
 ```
 
+From the example, you can tell that there are a number of properties you may want to provide to control the rendering of the image selector:
+* `imageWidth` lets you specify the width of the images to render. It is optional and defaults to `32`.
+* `imageHeight` lets you specify the height of the images to render. It is optional and defaults to `32`.
+* `imageButtonClass` lets you set a class to the button that wraps each image in the image select. For instance, setting the class to `btn-inverse` with Bootstrap would render the image on a dark background. The propery is optional.
+* `imagePrefix` and `imageSuffix` are used to create the final URL of images. In turn, this lets you stick to _simple_ strings in the enumeration that defines the possible images. The final image URL is `imagePrefix + (option value) + imageSuffix`. Both properties are optional and default to an empty string.
+* `imageSelectorColumns` lets you set the maximum number of images to display per row in the image selector. The property is optional and defaults to `5`. JSON Form balances the number of items per row and the number of items in the last row. It may render fewer items per row as a result.
+* `imageSelectorTitle` is the label of the button that gets displayed when no image has been selected yet. It is optional and defaults to the string `Select...`.
+
 ---
 [Back to top](#toc)
 
@@ -1156,15 +1165,15 @@ The above could simply be written as:
 
 > There is a slight nuance between that definition and the previous one, though. Keep in mind that the order of the fields in the generated form is not guaranteed if you're not explicit about it: the `animals` subarray could potentially appear before `nick` here.
 
-JSON Form creates a first array item in the generated form. That item cannot be removed (although its values may be). JSON Form then adds the necessary logic to add/remove array items, as well as to reorder items in the array. Please note that reordering items works through drag-and-drop and is only available provided the [jQuery UI Sortable](http://jqueryui.com/demos/sortable/) library is loaded.
+JSON Form creates a first array item in the generated form that cannot be removed. JSON Form then adds the necessary logic to add/remove array items, as well as to reorder items in the array. Reordering items works through drag-and-drop and is only available when the [jQuery UI Sortable](http://jqueryui.com/demos/sortable/) library is loaded.
 
 ---
 [Back to top](#toc)
 
 ### <a id="fields-tabarray"></a>Arrays with tabs: the `tabarray` type
-Users quickly get lost with classic arrays when the number of fields per array item increases. When that happens, switching to a `tabarray` helps roll back to a situation where the list of array items appears as a list of tabs on the left and where only the selected tab is visible in details on the right.
+Users will quickly get lost with classic arrays when the number of fields per array item increases. When that happens, switching to a `tabarray` helps roll back to a more manageable situation where the list of array items appears as a list of tabs on the left and where only the details of the selected tab are visible on the right.
 
-Switching to a `tabarray` is as easy as using the value `tabarray` instead of `array` in the `form` section of the JSON Form object.
+Switching to a `tabarray` type of diel is as easy as using the value `tabarray` instead of `array` in the `form` section of the JSON Form object.
 
 ```json
 {
@@ -1186,9 +1195,41 @@ Switching to a `tabarray` is as easy as using the value `tabarray` instead of `a
 }
 ```
 
-Visually, the list of tabs on the left is the only thing that the users gets to see at all times, so you're probably going to want to control the label of these tabs for them to make sense to users. By default, JSON Form labels tabs _Item xx_ (where _xx_ gets replaced by the index of the tab, starting at 1).
+Visually, the list of tabs on the left is the only thing that the users gets to see at all times. By default, JSON Form labels tabs _Item xx_ (where _xx_ gets replaced by the index of the tab, starting at 1). That's a good start but you'll probably want more control over the label of the tab so that these values make sense for users. This is where [templating](#templating) comes into play. Internally, JSON Form uses the value of the `legend` property of the potential container that wraps the children of the `tabarray` as tab title. Through templating, you can adjust that value to suit your needs. For instance, _Item xx_ would be represented as `Item {{idx}}`.
 
-**TODO: continue**
+On top of the tab index, you can use the value of one of the children as legend for the tab using the `{{value}}` template variable. That variable gets replaced by the value of the first field in the children of the array that sets a `valueInLegend` property. This is illustrated in the following example.
+
+```json
+{
+  "schema": {
+    "thoughts": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "title": "Thought",
+        "default": "wtf"
+      }
+    }
+  },
+  "form": [
+    {
+      "type": "tabarray",
+      "items": [
+        {
+          "type": "section",
+          "legend": "{{idx}}. {{value}}",
+          "items": [
+            {
+              "key": "thoughts[]",
+              "valueInLegend": true
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
+```
 
 ---
 [Back to top](#toc)
