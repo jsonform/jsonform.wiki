@@ -34,9 +34,6 @@ This wiki contains the documentation of the JSON Form Library.
         1. [Simple text: the `text` type](#fields-text)
         1. [Gathering secrets: the `password` type](#fields-password)
         1. [Large text: the `textarea` type](#fields-textarea)
-<!--
-        1. [HTML authoring input: the `wysihtml5` type](#fields-wysihtml5)
--->
         1. [Code (JavaScript, JSON...): the `ace` type](#fields-ace)
         1. [Color picker: the `color` type](#fields-color)
     1. [Checkbox fields](#fields-check)
@@ -60,11 +57,6 @@ This wiki contains the documentation of the JSON Form Library.
     1. [Buttons](#fields-buttons)
         1. [Submit the form: the `submit` type](#fields-submit)
         1. [Action button: the `button` type](#fields-button)
-<!--
-        1. [File upload](#fields-files)
-        1. [Upload a file: the `file` type](#fields-file)
-        1. [Upload a file with transloadit: the `file-transloadit` type](#fields-file-transloadit)
--->
     1. [Miscellaneous fields](#fields-misc)
         1. [Guide users: the `help` type](#fields-help)
         1. [Hidden form values: the `hidden` type](#fields-hidden)
@@ -73,10 +65,10 @@ This wiki contains the documentation of the JSON Form Library.
     1. [Error reporting](#submission-error)
     1. [Accessing submitted values](#submission-values)
 1. [Label/Values templating](#templating)
-    1. [The `tpldata` property](#templating-tpldata)
     1. [Add array item index with `{{idx}}`](#templating-idx)
     1. [Use a field's value as tab legend with `{{value}}` and `valueInLegend`](#templating-value)
     1. [Reference the value of another field with `{{values.xxx}}`](#templating-values)
+    1. [The `tpldata` property](#templating-tpldata)
 1. [Extending JSON Form with your own fields](#extending)
     1. [Field's _view_ definition](#extending-view)
     1. [The default template data object](#extending-data)
@@ -625,7 +617,7 @@ Most fields (except [groups of fields](#fields-groups)) react to a few common pr
     {
       "key": "mood",
       "prepend": "I feel",
-      "append": "today"
+      "append": "today",
       "notitle": true,
       "htmlClass": "usermood"
     }
@@ -1875,7 +1867,7 @@ var jsonform = {
       }
     }
   ]
-}
+};
 ```
 
 ---
