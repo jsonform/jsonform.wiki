@@ -955,11 +955,11 @@ When set, the `expandable` boolean property tells JSON Form to render the fields
 If you're using Bootstrap to style the resulting form, please note that it does not include styles for _expandable_ sections at first. You might want to add a few extra stylesheet properties to your CSS to add a visual hint that the section can be expanded/collapsed, for instance:
 ```css
 .expandable > legend:before {
-  content: '\25B8';
+  content: '\\25B8';
   padding-right: 5px;
 }
 .expanded > legend:before {
-  content: '\25BE';
+  content: '\\25BE';
 }
 ```
 
