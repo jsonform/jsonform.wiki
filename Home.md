@@ -1563,7 +1563,8 @@ The [tab array](#fields-tabarray) section already covers the ins and outs of the
       "title": "Thoughts",
       "items": {
         "type": "string",
-        "title": "A thought"
+        "title": "A thought",
+        "default": "Grmpf"
       }
     }
   },
@@ -1572,7 +1573,7 @@ The [tab array](#fields-tabarray) section already covers the ins and outs of the
       "type": "tabarray",
       "items": [
         {
-          "type": "fieldset",
+          "type": "section",
           "legend": "{{idx}}. {{value}}",
           "items": [
             {
