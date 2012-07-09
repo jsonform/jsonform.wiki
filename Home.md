@@ -73,6 +73,7 @@ This is the reference documentation of the JSON Form Library. If you would rathe
     1. [Adjusting parameters before the field gets rendered: the `onBeforeRender` function](#extending-onbeforerender)
     1. [Adding event handlers once the field has been created: the `onInsert` function](#extending-oninsert)
     1. [Creating a container field: the `childTemplate` property](#extending-container)
+1. [Adding styles to the generated form](#styles)
 1. [Using event handlers to react on fields updates in real time](#events)
 1. [Using previously submitted values to initialize a form](#previous)
 1. [Dependencies](#deps)
@@ -1855,6 +1856,15 @@ var view: {
 
 ---
 [Back to top](#toc)
+
+# <a id="styles"></a>Adding styles to the generated form
+The JSON Form library generates HTML and a bit of JavaScript to enhance the form, but it does not generate any single line of CSS. That's on purpose! The markup produced by JSON Form is straightforward and [Bootstrap](http://twitter.github.com/bootstrap/)-friendly. This means that you may simply include the Bootstrap CSS file to create a visually appealing form.
+
+Relying on the Bootstrap CSS is by no means compulsory. You may extend it with additional properties or use your own stylesheets. If you need to flag certain tags to ease CSS authoring, use the `htmlClass` property (see [Style fields: the htmlClass property](https://github.com/joshfire/jsonform/wiki#wiki-fields-common-htmlclass).
+
+---
+[Back to top](#toc)
+
 
 # <a id="events"></a>Using event handlers to react on fields updates in real time
 Throughout the documentation, we've sticked to a purely declarative `form` definition, which more or less justifies the name of the library (**JSON** Form). Events are an exception to the rule. If you'd like to follow how a field gets updated, add an `onClick` or an `onChange` handler to the field's element definition in the JSON Form object and you should receive the events as they get triggered.
