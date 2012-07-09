@@ -1,11 +1,9 @@
-**This documentation is work in progress and very incomplete for the time being. Please check the [JSON Form Reference](http://developer.joshfire.com/doc/dev/ref/jsonform) in the meantime.**
-
 # Overview
 The JSON Form library is a JavaScript client-side library that takes a structured data model defined using [JSON Schema](http://json-schema.org/) as input and returns a [Bootstrap](http://twitter.github.com/bootstrap/)-friendly HTML form that matches the schema. The layout of the generated HTML form may be entirely fine-tuned through a simple declarative mechanism.
 
 The generated HTML form includes client-side validation logic and provides direct inline feedback to the user upon form submission (provided a JSON Schema validator is available). If values are valid, the JSON Form library uses the submitted values and the data model to create the appropriate JavaScript data object.
 
-This wiki contains the documentation of the JSON Form Library.
+This is the reference documentation of the JSON Form Library. If you would rather see the JSON Form Library in action, check the [JSON Form Playground](https://github.com/joshfire/jsonform/tree/master/playground#readme) that lets you try and extend the examples of this doc.
 
 # <a id="toc"></a>Table of Contents
 1. [Getting started](#getting-started)
