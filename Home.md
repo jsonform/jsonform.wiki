@@ -24,16 +24,21 @@ This is the reference documentation of the JSON Form Library. If you would rathe
     1. [Common field properties](#fields-common)
         1. [Append a message to a field: the `append` property](#fields-common-append)
         1. [Describe a field: the `description` property](#fields-common-description)
-        1. [Style fields: the `htmlClass` property](#fields-common-htmlclass)
+        1. [Style the field container: the `htmlClass` property](#fields-common-htmlclass)
+        1. [Style the input field: the `fieldHtmlClass` property](#fields-common-fieldhtmlclass)
         1. [Skip field's title: the `notitle` property](#fields-common-notitle)
         1. [Prepend a message to a field: the `prepend` property](#fields-common-prepend)
         1. [Field's title: the `title` property](#fields-common-title)
+        1. [Disable a field: the `disabled` property](#fields-common-disabled)
+        1. [Mark a field as read-only: the `readonly` property](#fields-common-readonly)
     1. [Text input fields](#fields-strings)
         1. [Simple text: the `text` type](#fields-text)
         1. [Gathering secrets: the `password` type](#fields-password)
         1. [Large text: the `textarea` type](#fields-textarea)
         1. [Code (JavaScript, JSON...): the `ace` type](#fields-ace)
         1. [Color picker: the `color` type](#fields-color)
+        1. [A number: the `range` type](#fields-range)
+        1. [Gathering preformatted strings: other HTML5 input types](#fields-specialtext)
     1. [Checkbox fields](#fields-check)
         1. [Boolean flag: the `checkbox` type](#fields-checkbox)
         1. [Multiple options: the `checkboxes` type](#fields-checkboxes)
@@ -381,7 +386,7 @@ There is one important restriction to keep in mind: while JSON Schema allows to 
 To generate the form, the JSON Form library parses the schema recursively and checks the `type` and options of the properties it defines to decide upon the type of HTML form input to append to the form. The following mapping is used:
 * A `string` property that defines a list of possible values in an `enum` property generates a **selection field**, i.e. a `<select>` element
 * A `string` property that defines a `format` property whose value is `color` generates a **color picker field**
-* A generic `string` property generates a **text input** otherwise, i.e. an `<input type="text">` element.
+* A generic `string` property generates a **text input** otherwise, i.e. an `<input type="text">` element
 * A `number` property generates a **text input**, i.e. an `<input type="text">` element.
 * An `integer` property generates a **text input** as well, i.e. an `<input type="text">` element.
 * A `boolean` property generates a **checkbox**, i.e. an `<input type="checkbox">` element.
@@ -396,8 +401,11 @@ The JSON Form library uses the information available in the JSON schema to compl
 * The `title` property serves as **label** for the input.
 * The `description` property is displayed next to the input field **to guide user input**.
 * The `default` property sets the **initial value** of a field.
+* The `required` property marks the input field as **required**, adds a `jsonform-required` class to the container markup of the input field for styling purpose and adds a `jsonform-hasrequired` class to the `<form>` tag e.g. to allow one to add a legend that explains that fields marked with an asterisk are required.
+* The `maxLength` property sets the **maxlength** attribute of the input field
+* The `minimum`, `maximum`, `exclusiveMinimum`, `exclusiveMaximum` properties are used to set corresponding attributes for a range input field.
 
-Other schema properties are typically used for validation purpose (the `required` property for instance). The mapping and markup generated may evolve in the future, in particular to take advantage of the new form input types introduced in HTML5 when most browsers support them.
+Even when they have no visual effect, schema properties are enforced when the form is submitted.
 
 JSON Form automatically generates an ID for all input fields. IDs are prefixed by `jsonform_` and a form counter to avoid conflicts (and allow JSON Form to be used more than once at the same time in a given page). Check the [JSON Form options](#options) section if you need to override the default prefix for some reason.
 
@@ -409,7 +417,7 @@ JSON Form also sets the `name` attribute of all input fields to the _id_ of the 
 ## <a id="default-order"></a>Order of the input fields in the form
 JSON Form follows the order of the JSON Schema's object properties _as they appear to the code_ when it loops over the object using a `for ... in` loop. Now, even though it seems natural to read an object's definition from top to bottom, there is simply no guarantee that an object's properties will come out in any particular order when JSON Form parses the JSON Schema's object. It just happens that, _most of the time_, the order in which the properties appear to the code are the same as the natural top-to-bottom order... but that's only _most of the time_!
 
-In other words, even it seems to work as you might expect, **you should not assume that the fields of the generated form will follow the order of the properties in the JSON Schema's object**. Is it problematic? It could very well be! Fortunately, JSON Form lets you take control of the layout of the form, let's see how...
+In other words, even though it seems to work as you might expect, **you should not assume that the fields of the generated form will follow the order of the properties in the JSON Schema's object**. Is it problematic? It could very well be! Fortunately, JSON Form lets you take control of the layout of the form, let's see how...
 
 ---
 [Back to top](#toc)
@@ -612,7 +620,8 @@ Most fields (except [groups of fields](#fields-groups)) react to a few common pr
       "prepend": "I feel",
       "append": "today",
       "notitle": true,
-      "htmlClass": "usermood"
+      "htmlClass": "usermood",
+      "fieldHtmlClass": "input-small"
     }
   ]
 }
@@ -626,8 +635,30 @@ See also [`prepend`](#fields-common-prepend)
 ### <a id="fields-common-description"></a>Describe a field: the `description` property
 By default, JSON Form displays the `description` property defined in the schema next to the input field to guide user input. Set this property in the `form` section to override that of the schema element (or to define it if the schema does not).
 
-### <a id="fields-common-htmlclass"></a>Style fields: the `htmlClass` property
-Use this property to define additional classes for the generated field. Classes must be separated by whitespaces. Note classes are set to the `<div>` element that wraps the input field, not to the input field itself.
+### <a id="fields-common-htmlclass"></a>Style the field container: the `htmlClass` property
+Use this property to define additional classes for the generated field container. Classes must be separated by whitespaces. The term *container* refers to the the `<div>` element that wraps the input field, not to the input field itself. Use the [`fieldHtmlClass`](#fields-common-fieldhtmlclass) property to target the input field.
+
+### <a id="fields-common-fieldhtmlclass"></a>Style the input field: the `fieldHtmlClass` property
+Use this property to define additional classes for the generate input field. Classes must be separated by whitespaces. This property is typically useful to set the size of the input field, for instance using regular Bootstrap input sizes:
+
+```json
+{
+  "key": "longkey",
+  "fieldHtmlClass": "input-xxlarge"
+}
+```
+
+Note the `fieldHtmlClass` property applies to all input fields in the form when it is set in the `params` property of the JSON Form object:
+
+```json
+{
+  "schema": {},
+  "form": [],
+  "params": {
+    "fieldHtmlClass": "input-small"
+  }
+}
+```
 
 ### <a id="fields-common-notitle"></a>Skip field's title: the `notitle` property
 Sometimes, you may want JSON Form not to insert a label for the input field. Use this property to ignore the `title` property of the schema element.
@@ -639,6 +670,12 @@ See also [`append`](#fields-common-append)
 
 ### <a id="fields-common-title"></a>Field's title: the `title` property
 By default, JSON Form uses the `title` property defined in the schema as label for the generated input field. Set this property in the `form` section to override that of the schema element (or to define it if the schema does not).
+
+### <a id="fields-common-disabled"></a>Disable a field: the `disabled` property
+When set, JSON Form sets the `disabled` attribute of the underlying input field. Note the `disabled` state is a purely visual effect: validation does not enforce that the field's value has not changed.
+
+### <a id="fields-common-readonly"></a>Mark a field as read-only: the `readonly` property
+When set, JSON Form sets the `readonly` attribute of the underlying input field, effectively making the field read-only. The property is also purely visual: validation does not enforce that the field's value has not changed.
 
 ---
 [Back to top](#toc)
@@ -758,6 +795,63 @@ JSON Form generates a `color` input field by default for all schema properties o
 ```
 
 Internally, JSON Form uses the [Spectrum](http://bgrins.github.com/spectrum/) library to create the color picker, so make sure that you include the `spectrum.js` and `spectrum.css` libraries before using this type of field.
+
+---
+[Back to top](#toc)
+
+### <a id="fields-range"></a>A number: the `range` type
+JSON Form generates a `text` input field by default for all schema properties of type `number` or `integer`. If the schema includes `minimum` and `maximum` constraints, you may want to generate a `range` input field that recent browsers typically render as a slider.
+
+The example below would create a slider from 7 to 77 with increment steps of 5 (default is 1).
+
+```json
+{
+  "schema": {
+    "age": {
+      "type": "integer",
+      "title": "Your age category (from 7 to 77)",
+      "minimum": 7,
+      "maximum": 77,
+    }
+  },
+  "form": [
+    {
+      "key": "age",
+      "type": "range",
+      "step": 5
+    }
+  ]
+}
+```
+
+The `exclusiveMinimum` and `exclusiveMaximum` JSON Schema properties are also supported.
+
+---
+[Back to top](#toc)
+
+### <a id="fields-specialtext"></a>Gathering preformatted strings: other HTML5 input types
+You may also set the type of the input field generated for a `string` schema property to one of the possible input types introduced in HTML5 to take advantage of better native controls to guide the user input. Using these new types is safe in the sense that browsers that do not support them simply render a text input field.
+
+On top of the other types mentioned above, JSON Form supports the following HTML5 input types: `date`, `datetime`, `datetime-local`, `email`, `month`, `search`, `tel`, `time`, `url`, `week`.
+
+```json
+{
+  "schema": {
+    "birthdate": {
+      "type": "string",
+      "title": "Birth date"
+    }
+  },
+  "form": [
+    {
+      "key": "birthdate",
+      "type": "date"
+    }
+  ]
+}
+```
+
+Note that these input fields are purely visual effects. The usual constraints that may come with these fields are not enforced when the form is submitted. In other words, the user may enter "Hello world" in a `url` field if the browser does not support that input type. To enforce the format of the string, add similar constraints to the schema itself, for instance by adding a `"format": "url"` property to the underlying schema key.
 
 ---
 [Back to top](#toc)
@@ -1326,8 +1420,53 @@ When it encounters a `selectefieldset`, JSON Form creates a select field whose o
 
 If you need to render more than one field per choice, simply wrap the definition of the choice in a `section` fieldset whose items are the fields to render.
 
-> Note that alternative sections are a purely visual effect. In particular, the choice is not defined in the schema and thus not passed around when the form is submitted. This may change in a future version of JSON Form.
+The `selectfieldset` type is typically intended to be a visual abstraction not linked to any particular schema key. That said, you may also want to gather the selected option when the form is submitted. No problem, simply associate the `selectfieldset` with the appropriate schema key through the `key` property *et voilà*:
 
+```json
+{
+  "schema": {
+    "choice": {
+      "type": "string",
+      "title": "Make a choice",
+      "enum": [
+        "text",
+        "category"
+      ]
+    },
+    "text": {
+      "type": "string",
+      "title": "Text"
+    },
+    "category": {
+      "type": "string",
+      "title": "Category",
+      "enum": [
+        "Geography",
+        "Entertainment",
+        "History",
+        "Arts",
+        "Science",
+        "Sports"
+      ]
+    }
+  },
+  "form": [
+    {
+      "type": "selectfieldset",
+      "title": "Make a choice",
+      "key": "choice",
+      "titleMap": {
+        "text": "Search by text",
+        "category": "Search by category"
+      },
+      "items": [
+        "text",
+        "category"
+      ]
+    }
+  ]
+}
+```
 
 ---
 [Back to top](#toc)
@@ -1854,7 +1993,7 @@ var view: {
 # <a id="styles"></a>Adding styles to the generated form
 The JSON Form library generates HTML and a bit of JavaScript to enhance the form, but it does not generate any single line of CSS. That's on purpose! The markup produced by JSON Form is straightforward and [Bootstrap](http://twitter.github.com/bootstrap/)-friendly. This means that you may simply include the Bootstrap CSS file to create a visually appealing form.
 
-Relying on the Bootstrap CSS is by no means compulsory. You may extend it with additional properties or use your own stylesheets. If you need to flag certain tags to ease CSS authoring, use the `htmlClass` property (see [Style fields: the htmlClass property](https://github.com/joshfire/jsonform/wiki#wiki-fields-common-htmlclass).
+Relying on the Bootstrap CSS is by no means compulsory. You may extend it with additional properties or use your own stylesheets. If you need to flag certain tags to ease CSS authoring, use the `htmlClass` property (see [Style the field container: the htmlClass property](#wiki-fields-common-htmlclass).
 
 ---
 [Back to top](#toc)
