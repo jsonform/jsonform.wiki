@@ -29,6 +29,7 @@ This is the reference documentation of the JSON Form Library. If you would rathe
         1. [Skip field's title: the `notitle` property](#fields-common-notitle)
         1. [Prepend a message to a field: the `prepend` property](#fields-common-prepend)
         1. [Field's title: the `title` property](#fields-common-title)
+        1. [Field's placeholder: the `placeholder` property](#fields-common-placeholder)
         1. [Disable a field: the `disabled` property](#fields-common-disabled)
         1. [Mark a field as read-only: the `readonly` property](#fields-common-readonly)
     1. [Text input fields](#fields-strings)
@@ -684,6 +685,9 @@ See also [`append`](#fields-common-append)
 
 ### <a id="fields-common-title"></a>Field's title: the `title` property
 By default, JSON Form uses the `title` property defined in the schema as label for the generated input field. Set this property in the `form` section to override that of the schema element (or to define it if the schema does not).
+
+### <a id="fields-common-placeholder"></a>Field's placeholder: the `placeholder` property
+JSON Form sets the `placeholder` attribute of the input field based on the value of this property if available.
 
 ### <a id="fields-common-disabled"></a>Disable a field: the `disabled` property
 When set, JSON Form sets the `disabled` attribute of the underlying input field. Note the `disabled` state is a purely visual effect: validation does not enforce that the field's value has not changed.
