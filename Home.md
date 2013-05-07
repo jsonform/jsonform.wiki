@@ -692,8 +692,12 @@ JSON Form sets the `placeholder` attribute of the input field based on the value
 ### <a id="fields-common-disabled"></a>Disable a field: the `disabled` property
 When set, JSON Form sets the `disabled` attribute of the underlying input field. Note the `disabled` state is a purely visual effect: validation does not enforce that the field's value has not changed.
 
+JSON Form also adds a `jsonform-disabled` class on the container `<div>` of the generated field to ease styling, if needed.
+
 ### <a id="fields-common-readonly"></a>Mark a field as read-only: the `readonly` property
 When set, JSON Form sets the `readonly` attribute of the underlying input field, effectively making the field read-only. The property is also purely visual: validation does not enforce that the field's value has not changed.
+
+JSON Form also adds a `jsonform-readonly` class on the container `<div>` of the generated field to ease styling, if needed.
 
 ---
 [Back to top](#toc)
