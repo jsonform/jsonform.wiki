@@ -401,9 +401,23 @@ The JSON Form library uses the information available in the JSON schema to compl
 * The `title` property serves as **label** for the input.
 * The `description` property is displayed next to the input field **to guide user input**.
 * The `default` property sets the **initial value** of a field.
-* The `required` property marks the input field as **required**, adds a `jsonform-required` class to the container markup of the input field for styling purpose and adds a `jsonform-hasrequired` class to the `<form>` tag e.g. to allow one to add a legend that explains that fields marked with an asterisk are required.
 * The `maxLength` property sets the **maxlength** attribute of the input field
 * The `minimum`, `maximum`, `exclusiveMinimum`, `exclusiveMaximum` properties are used to set corresponding attributes for a range input field.
+* The `required` property marks the input field as **required**, adds a `jsonform-required` class to the container markup of the input field for styling purpose and adds a `jsonform-hasrequired` class to the `<form>` tag e.g. to allow one to add a legend that explains that fields marked with an asterisk are required, e.g. with CSS properties such as:
+
+```css
+.jsonform-required > label:after {
+  content: ' *';
+  color: red;
+}
+
+.jsonform-hasrequired:after {
+  content: '* Required field';
+  display: block;
+  color: red;
+  padding-top: 1em;
+}
+```
 
 Even when they have no visual effect, schema properties are enforced when the form is submitted.
 
