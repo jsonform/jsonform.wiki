@@ -156,7 +156,7 @@ The `$.jsonForm` function takes a JSON Form object as parameter. The basic outli
 }
 ```
 
-The `schema` property is _required_. It describes the structured data model that must be created when the form is submitted. It is a JSON object that follows the [properties](http://tools.ietf.org/html/draft-zyp-json-schema-03#section-5.2) definition of the **JSON Schema specification**. JSON Schema lets you describe the data structure that you'd like to generate from the form as well as constraints on possible values, such as the maximum number of characters that a string may contain. Check [Using JSON Schema to describe your data model](#schema) below for more info.
+The `schema` property is _required_. It describes the structured data model that must be created when the form is submitted. It is a JSON object that follows the [properties](http://tools.ietf.org/html/draft-zyp-json-schema-04#section-5.2) definition of the **JSON Schema specification**. JSON Schema lets you describe the data structure that you'd like to generate from the form as well as constraints on possible values, such as the maximum number of characters that a string may contain. Check [Using JSON Schema to describe your data model](#schema) below for more info.
 
 The `form` property is an array that describes the list and order of fields that compose the form. This property is _optional_. In its absence, a default form is generated from the schema. The structure of a form is not necessarily flat: an item in the form array may describe a group of fields or an array. See [Controlling the layout of the form](#fields) below.
 
