@@ -166,7 +166,7 @@ The `onSubmitValid` callback is _optional_ as well but chances are you will want
 [Back to top](#toc)
 
 # <a id="schema"></a>Using JSON Schema to describe your data model
-[JSON Schema](http://tools.ietf.org/html/draft-zyp-json-schema-03) is a JSON based format for defining the structure of JSON data. The RFC specification describes the possible contents of the `schema` property in the JSON Form object. 
+[JSON Schema](http://tools.ietf.org/html/draft-zyp-json-schema-04) is a JSON based format for defining the structure of JSON data. The RFC specification describes the possible contents of the `schema` property in the JSON Form object. 
 
 ## <a id="schema-basic"></a>Basic JSON Schema example
 Here is an example of a simple schema with two string properties: a `name` property and a `gender` property. The `gender` is a string that must match one of "male", "female" or "alien".
