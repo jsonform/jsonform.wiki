@@ -1,22 +1,33 @@
-_jsonform 文档中文翻译_
+_jsonform 文档中文翻译 (水平有限，如有翻译不当的地方敬请指正。)_
 
 # 概览
 The JSON Form library is a JavaScript client-side library that takes a structured data model defined using [JSON Schema](http://json-schema.org/) as input and returns a [Bootstrap](http://twitter.github.com/bootstrap/)-friendly HTML form that matches the schema. The layout of the generated HTML form may be entirely fine-tuned through a simple declarative mechanism.
 
+JSON Form 库可以在浏览器端使用[JSON](http://json-schema.org/)格式选项作为参数，动态生成[Bootstrap](http://twitter.github.com/bootstrap/)有好HTML结构的表单。通过传入form参数还可以控制生成的表单布局。
+
 The generated HTML form includes client-side validation logic and provides direct inline feedback to the user upon form submission (provided a JSON Schema validator is available). If values are valid, the JSON Form library uses the submitted values and the data model to create the appropriate JavaScript data object.
+
+通过传入表单验证器参数可以实现对表单提交前的浏览器端验证，如果提交数据合法jsonForm会以JSON格式返回数据。
 
 This is the reference documentation of the JSON Form Library. If you would rather see the JSON Form Library in action, check the [JSON Form Playground](https://github.com/joshfire/jsonform/tree/master/playground#readme) that lets you try and extend the examples of this doc.
 
+这是JSON Form库的指导文档，如果你想尝试更多例子可以访问源代码中的[JSON Form Playground](https://github.com/joshfire/jsonform/tree/master/playground#readme) 目录。
+
+
+文档中使用的名词：
+* 格式JSON：指用来生成表单的JSON
+* 数据JSON：指JSON格式的用户最终提交的数据
+
 # <a id="toc"></a>目录
-1. [Getting started](#getting-started)
-1. [Outline of a JSON Form object](#outline)
-1. [Using JSON Schema to describe your data model](#schema)
-    1. [Basic JSON Schema example](#schema-basic)
-    1. [Hey, that's not pure JSON Schema!](#schema-shortcut)
-    1. [Supported types](#schema-supported)
-    1. [Building more complex structures](#schema-complex)
-    1. [Dealing with arrays](#schema-array)
-1. [Default form layout](#default)
+1. [快速开始](#getting-started)
+1. [JSON Form 用来构造表单格式JSON的概述](#outline)
+1. [使用格式JSON来描述你的数据](#schema)
+    1. [简单的格式JSON](#schema-basic)
+    1. [嗨，这不是好看的JSON格式(pure JSON 此处意译为可读性好原本数据的JSON)](#schema-shortcut)
+    1. [支持的数据类型](#schema-supported)
+    1. [构建更负责的格式JSON](#schema-complex)
+    1. [使用数组](#schema-array)
+1. [定义表单布局](#default)
     1. [From schema element to form field](#default-mapping)
     1. [Common schema properties](#default-common)
     1. [Order of the input fields in the form](#default-order)
