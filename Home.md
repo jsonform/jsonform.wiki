@@ -261,7 +261,7 @@ JSON Form supports all JSON Schema [simple types](http://tools.ietf.org/html/dra
 
 In particular, `null` is not supported because it does not mean much in an HTML form; `any` and union types are not supported either because it's hard to come up with a practical input field that can create any type of data.
 
-Types are the most straightforward constraint you can put on property values. All properties must have a `type`, otherwise JSON Form will go berserk and attempt to destroy the Earth. You may add more constraints using other JSON Schema properties. We've already seen `required` to enforce the presence of a value and `enum` as a way to define a list of possible values. You may also use `maxLength` or `pattern` for instance to add constraints that match your needs.
+Types are the most straightforward constraint you can put on property values. All properties must have a `type`, otherwise JSON Form will go berserk and attempt to destroy the Earth. You may add more constraints using other [JSON Schema attributes](http://tools.ietf.org/html/draft-zyp-json-schema-03#section-5). We've already seen `required` to enforce the presence of a value and `enum` as a way to define a list of possible values. You may also use `maxLength`, `readOnly`, `minItems`, `maxItems` or `pattern` for instance to add constraints that match your needs.
 
 ---
 [Back to top](#toc)
@@ -404,6 +404,8 @@ The JSON Form library uses the information available in the JSON schema to compl
 * The `default` property sets the **initial value** of a field.
 * The `maxLength` property sets the **maxlength** attribute of the input field
 * The `minimum`, `maximum`, `exclusiveMinimum`, `exclusiveMaximum` properties are used to set corresponding attributes for a range input field.
+* The `minItems` and `maxItems` properties are used to restrict the number of items that may be added or removed to an array.
+* The `readOnly` property sets the **readonly** attribute of the input field
 * The `required` property marks the input field as **required**, adds a `jsonform-required` class to the container markup of the input field for styling purpose and adds a `jsonform-hasrequired` class to the `<form>` tag e.g. to allow one to add a legend that explains that fields marked with an asterisk are required, e.g. with CSS properties such as:
 
 ```css
