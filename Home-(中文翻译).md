@@ -1,6 +1,6 @@
-_jsonform 文档中文翻译 (水平有限，如有翻译不当的地方敬请指正。)_
-_Thank the author provides detailed documentation_
-_感谢原作者提供的详细文档_
+JSON Form Documentation Chinese translation.Thank the author provides detailed documentation.
+
+JSON Form 文档中文翻译 (水平有限，如有翻译不当的地方敬请指正)。感谢原作者提供的详细文档。 
 
 # 概览
 The JSON Form library is a JavaScript client-side library that takes a structured data model defined using [JSON Schema](http://json-schema.org/) as input and returns a [Bootstrap](http://twitter.github.com/bootstrap/)-friendly HTML form that matches the schema. The layout of the generated HTML form may be entirely fine-tuned through a simple declarative mechanism.
