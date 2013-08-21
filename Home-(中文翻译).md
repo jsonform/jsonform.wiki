@@ -29,11 +29,11 @@ This is the reference documentation of the JSON Form Library. If you would rathe
     1. [支持的数据类型](#schema-supported)
     1. [构建更负责的格式JSON](#schema-complex)
     1. [使用数组](#schema-array)
-1. [定义表单布局](#default)
-    1. [From schema element to form field](#default-mapping)
+1. [定义表单](#default)
+    1. [定义表单元素的数据格式](#default-mapping)
     1. [Common schema properties](#default-common)
     1. [Order of the input fields in the form](#default-order)
-1. [Controlling the layout of the form](#fields)
+1. [控制表单样式](#fields)
     1. [A list of fields](#fields-list)
     1. [Referencing nested schema properties](#fields-nested)
     1. [Common field properties](#fields-common)
@@ -396,10 +396,11 @@ There is one important restriction to keep in mind: while JSON Schema allows to 
 ---
 [Back to top](#toc)
 
-# <a id="default"></a>Default form layout
+# <a id="default"></a>定义表单
 
-## <a id="default-mapping"></a>From schema element to form field
+## <a id="default-mapping"></a>定义表单元素的数据类型
 To generate the form, the JSON Form library parses the schema recursively and checks the `type` and options of the properties it defines to decide upon the type of HTML form input to append to the form. The following mapping is used:
+JSON Form使用`type`字段来标识一个表单元素的数据格式，同时决定使用哪种HTML表单控件来展示它，下面是一个对应关系。
 * A `string` property that defines a list of possible values in an `enum` property generates a **selection field**, i.e. a `<select>` element
 * A `string` property that defines a `format` property whose value is `color` generates a **color picker field**
 * A generic `string` property generates a **text input** otherwise, i.e. an `<input type="text">` element
