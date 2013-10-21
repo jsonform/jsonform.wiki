@@ -1633,7 +1633,7 @@ var formObject = {
     for (var i=0; i<errors.length; i++) {
       errors[i].message = "Avast! Ye best be fixin' that field!";
     }
-    formElt.jsonFormErrors(errors, formObject);
+    $(formElt).jsonFormErrors(errors, formObject);
   }
 };
 ```
