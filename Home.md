@@ -32,6 +32,7 @@ This is the reference documentation of the JSON Form Library. If you would rathe
         1. [Field's placeholder: the `placeholder` property](#fields-common-placeholder)
         1. [Disable a field: the `disabled` property](#fields-common-disabled)
         1. [Mark a field as read-only: the `readonly` property](#fields-common-readonly)
+        1. [Mark a field allow empty value: the `allowEmpty` property](#fields-common-allowEmpty)
     1. [Text input fields](#fields-strings)
         1. [Simple text: the `text` type](#fields-text)
         1. [Gathering secrets: the `password` type](#fields-password)
@@ -700,6 +701,9 @@ JSON Form also adds a `jsonform-disabled` class on the container `<div>` of the 
 When set, JSON Form sets the `readonly` attribute of the underlying input field, effectively making the field read-only. The property is also purely visual: validation does not enforce that the field's value has not changed.
 
 JSON Form also adds a `jsonform-readonly` class on the container `<div>` of the generated field to ease styling, if needed.
+
+### <a name="fields-common-allowEmpty"></a>Mark a field allow empty value in the final values: the `allowEmpty` property
+When set, JSON Form will include the field with the empty string value in the final values, else the fields with empty value will not be included in the final values object.
 
 ---
 [Back to top](#toc)
