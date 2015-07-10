@@ -1841,15 +1841,15 @@ JSON Form applies the data in `tpldata` to the values defined in the `schema` an
 # <a name="extending"></a>Extending JSON Form with your own fields
 No need to run away and start again from scratch if you need some new type of field that is not yet featured in JSON Form. You can extend JSON Form to suit your needs with just a few lines of code!
 
-Fields in JSON Form are defined and exposed in the `JSONForm.fieldTypes` object. To create a new type of field:
+Fields in JSON Form are defined and exposed in the `JSONForm.elementTypes` object. To create a new type of field:
 
 1. create the field's _view_
-1. extend the `JSONForm.fieldTypes` with a new property whose name is the type you want to create with the field's view as value.
+1. extend the `JSONForm.elementTypes` with a new property whose name is the type you want to create with the field's view as value.
 1. go ahead and use the new type in the `form` section of your JSON Form object. That's it, it should work!
 
 Here is a short example that creates an `htmlsnippet` type of field that lets you inject arbitrary HTML in between two fields in a form:
 ```javascript
-JSONForm.fieldTypes['htmlsnippet'] = {
+JSONForm.elementTypes['htmlsnippet'] = {
   template: '<%=node.value%>'
 };
 ```
