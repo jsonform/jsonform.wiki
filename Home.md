@@ -1849,7 +1849,7 @@ Fields in JSON Form are defined and exposed in the `JSONForm.elementTypes` objec
 
 Here is a short example that creates an `htmlsnippet` type of field that lets you inject arbitrary HTML in between two fields in a form:
 ```javascript
-JSONForm.elementTypes['htmlsnippet'] = {
+JSONForm.fieldTypes['htmlsnippet'] = {
   template: '<%=node.value%>'
 };
 ```
