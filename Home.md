@@ -1405,7 +1405,7 @@ On top of the tab index, you can use the value of one of the children as legend 
 A form may contain fields that only make sense when the user has made a certain choice. For instance, you may want to let the user choose between a _search by text_ and a _search by category_, and adjust fields accordingly based on this choice. This is exactly what alternative sections are for.
 
 ### <a name="fields-selectfieldset"></a>Alternative: the `selectfieldset` type
-When it encounters a `selectefieldset`, JSON Form creates a select field whose options are the `legend` properties of the field's children. It renders the children associated with the selected option.
+When it encounters a `selectfieldset`, JSON Form creates a select field whose options are the `legend` properties of the field's children. It renders the children associated with the selected option.
 
 ```json
 {
