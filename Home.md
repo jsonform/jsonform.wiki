@@ -360,12 +360,9 @@ Here is the schema that you would use:
 
 You can add/remove items using the corresponding buttons at the end of the array. You can also reorder items using drag-and-drop.
 
-> **NB:** reordering items is only available when the `jQuery.ui.sortable` plug-in is up and running. To set it up, just add the following lines to your HTML page to complete the list of scripts:
+> **NB:** reordering items is only available when the `jQuery.ui.sortable` plug-in is up and running. To set it up, just add the following line to your HTML page to complete the list of scripts:
 > ```html
-> <script type="text/javascript" src="deps/opt/jquery.ui.core.js"></script>
-> <script type="text/javascript" src="deps/opt/jquery.ui.widget.js"></script>
-> <script type="text/javascript" src="deps/opt/jquery.ui.mouse.js"></script>
-> <script type="text/javascript" src="deps/opt/jquery.ui.sortable.js"></script>
+> <script type="text/javascript" src="deps/opt/jquery-ui.js.js"></script>
 > ```
 
 There is one important restriction to keep in mind: while JSON Schema allows to define arrays whose items follow different schemas depending on their position in the array, JSON Form only supports arrays whose items are all identical. In other words, the `items` property of an `array` property in the schema definition **must** be an object. For example, while a valid JSON Schema, the following schema is **not allowed** in JSON Form:
