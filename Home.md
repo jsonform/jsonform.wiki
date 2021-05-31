@@ -1316,6 +1316,8 @@ The above could simply be written as:
 
 JSON Form creates a first array item in the generated form that cannot be removed. JSON Form then adds the necessary logic to add/remove array items, as well as to reorder items in the array. Reordering items works through drag-and-drop and is only available when the [jQuery UI Sortable](http://jqueryui.com/demos/sortable/) library is loaded.
 
+You can disable reordering altogether with `draggable: false` on the form element (see the **fields-tabarray.html** example).
+
 As mentioned in the [Dealing with arrays](#schema-array) section, while JSON Schema allow to define arrays whose items follow different schemas depending on their position in the array, JSON Form only supports arrays whose items are all identical (for the time being at least). In other words, the `items` property an `array` field in the form definition **must** be an object (or an array with only one item). This is the reason why a container such as a `section` field is required if children need to contain more than one field.
 ```json
 {
