@@ -1314,7 +1314,7 @@ The above could simply be written as:
 
 > There is a slight nuance between that definition and the previous one, though. Keep in mind that the order of the fields in the generated form is not guaranteed if you're not explicit about it: the `animals` subarray could potentially appear before `nick` here.
 
-JSON Form creates a first array item in the generated form that cannot be removed. JSON Form then adds the necessary logic to add/remove array items, as well as to reorder items in the array. Reordering items works through drag-and-drop and is only available when the [jQuery UI Sortable](http://jqueryui.com/demos/sortable/) library is loaded.
+JSON Form adds the necessary logic to add/remove array items, as well as to reorder items in the array. Reordering items works through drag-and-drop and is only available when the [jQuery UI Sortable](http://jqueryui.com/demos/sortable/) library is loaded.
 
 You can disable reordering altogether with `draggable: false` on the form element (see the **fields-tabarray.html** example).
 
