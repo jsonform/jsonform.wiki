@@ -852,7 +852,7 @@ The example below would create a slider from 7 to 77 with increment steps of 5 (
 }
 ```
 
-You can use the `indicator` boolean to display a non-styled `<span>` that contains the live value of the slider, as you change it. By default, it is not displayed.
+You can use the `indicator` boolean to display a non-styled `<span>` that contains the live value of the slider, as you change it. By default, it is not displayed. This `<span>` has the `range-value` class and a `rel` attribute that corresponds to the id of the input so you can target it easily.
 
 The `exclusiveMinimum` and `exclusiveMaximum` JSON Schema properties are also supported.
 
