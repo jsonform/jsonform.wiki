@@ -913,7 +913,7 @@ JSON Form generates a `checkbox` field by default for all schema properties of t
 [Back to top](#toc)
 
 ### <a name="fields-checkboxes"></a>Multiple options: the `checkboxes` type
-If you need the user to select one or more options among a list of choices, the `checkboxes` form field is for your. It applies to an `array` property whose items schema explicitly defines a list of possible values in an `enum` property.
+If you need the user to select one or more options among a list of choices, the `checkboxes` form field is for you. It applies to an `array` property whose items schema explicitly defines a list of possible values in an `enum` property.
 
 If you want to replace the values that appear in the schema by more user-friendly values, simply define the mapping between the values and the option's label in a `titleMap` as in the following example.
 
