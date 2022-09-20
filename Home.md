@@ -1591,13 +1591,15 @@ The `hidden` field lets you pass some value to the submitted object without disp
 ```
 ### <a name="fields-Questions"></a>Constructing a Dialog : the `questions/question` type
 Many times you would like to construct a multi-question/answer process to get to a selection, and
-constructing a nested select list becomes very difficult to structure and manage. the `questions/question` type makes this much more convenient
+constructing a nested select list becomes very difficult to structure and manage.
+
+the `questions/question` type makes this much more convenient
 
 you provide a schema element that will hold the final result
 and a form structure that starts with Questions, linked to the schema field,
-and then an array of question fields that provide the choices and the navigation between Questions
+and then an array of question fields that provide the choices and the navigation between the question(s)
 
-from the playground example
+from the playground example, below
 
 here we see the schema field `response`
 and the form structure
@@ -1608,11 +1610,13 @@ the `questions` form element sets the overall title/purpose
 
 each `question` element should contain a `qid` field (arbitrary text) which will
 be used to navigate between the list of question elements
+
        the `next` property identifies where to go next after this question
 
        each `question` also has the choices defined in the `options` list([])
-          with each question having a logical A/B choice..  to continue, set the `next`
-          field, to end set `submit:true`, and the last option `value` will be placed the schema field
+          with each question having a logical A/B(or more)  choice(s)..  
+              to continue, set the `next` field,
+              to end set `submit:true`, and the  option `value` will be placed the schema field
 
       there can be as many `question` elements as necessary and the list will end when a
       choice with `submit:true` is selected by the form user
