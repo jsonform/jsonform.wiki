@@ -65,6 +65,7 @@ This is the reference documentation of the JSON Form Library. If you would rathe
     1. [Miscellaneous fields](#fields-misc)
         1. [Guide users: the `help` type](#fields-help)
         1. [Hidden form values: the `hidden` type](#fields-hidden)
+        1. [Form Dialog: the `questions/question` type](#fields-questions)
 1. [Form submission](#submission)
     1. [Validation](#submission-validation)
     1. [Error reporting](#submission-error)
@@ -167,7 +168,7 @@ The `onSubmitValid` callback is _optional_ as well but chances are you will want
 [Back to top](#toc)
 
 # <a name="schema"></a>Using JSON Schema to describe your data model
-[JSON Schema](http://tools.ietf.org/html/draft-zyp-json-schema-04) is a JSON based format for defining the structure of JSON data. The RFC specification describes the possible contents of the `schema` property in the JSON Form object. 
+[JSON Schema](http://tools.ietf.org/html/draft-zyp-json-schema-04) is a JSON based format for defining the structure of JSON data. The RFC specification describes the possible contents of the `schema` property in the JSON Form object.
 
 ## <a name="schema-basic"></a>Basic JSON Schema example
 Here is an example of a simple schema with two string properties: a `name` property and a `gender` property. The `gender` is a string that must match one of "male", "female" or "alien".
@@ -645,7 +646,7 @@ Most fields (except [groups of fields](#fields-groups)) react to a few common pr
 ```
 
 ### <a name="fields-common-append"></a>Append a message to a field: the `append` property
-Use this property to insert a suffix after the generated form input. The property accepts an HTML fragment string as value. Note that the suffix is not appended to the final value when the form is submitted. 
+Use this property to insert a suffix after the generated form input. The property accepts an HTML fragment string as value. Note that the suffix is not appended to the final value when the form is submitted.
 
 See also [`prepend`](#fields-common-prepend)
 
@@ -681,7 +682,7 @@ Note the `fieldHtmlClass` property applies to all input fields in the form when 
 Sometimes, you may want JSON Form not to insert a label for the input field. Use this property to ignore the `title` property of the schema element.
 
 ### <a name="fields-common-prepend"></a>Prepend a message to a field: the `prepend` property
-Use this property to insert a prefix before the generated form input. The property accepts an HTML fragment string as value. Note that the prefix will not appear in the final value when the form is submitted. 
+Use this property to insert a prefix before the generated form input. The property accepts an HTML fragment string as value. Note that the prefix will not appear in the final value when the form is submitted.
 
 See also [`append`](#fields-common-append)
 
@@ -1588,7 +1589,88 @@ The `hidden` field lets you pass some value to the submitted object without disp
   ]
 }
 ```
+### <a name="fields-Questions"></a>Constructing a Dialog : the `questions/question` type
+Many times you would like to construct a multi-question/answer process to get to a selection, and
+constructing a nested select list becomes very difficult to structure and manage. the `questions/question` type makes this much more convenient
 
+you provide a schema element that will hold the final result
+and a form structure that starts with Questions, linked to the schema field,
+and then an array of question fields that provide the choices and the navigation between Questions
+
+from the playground example
+
+here we see the schema field `response`
+and the form structure
+
+the `questions` form element sets the overall title/purpose
+   and links to the schema element thru the `key` field
+   it also contains a list (array []) of question elements
+
+each `question` element should contain a `qid` field (arbitrary text) which will
+be used to navigate between the list of question elements
+       the `next` property identifies where to go next after this question
+
+       each `question` also has the choices defined in the `options` list([])
+          with each question having a logical A/B choice..  to continue, set the `next`
+          field, to end set `submit:true`, and the last option `value` will be placed the schema field
+
+      there can be as many `question` elements as necessary and the list will end when a
+      choice with `submit:true` is selected by the form user
+```
+{
+  "schema": {
+    "response": {
+      "type": "string",
+      "title": "Search"
+    }
+  },
+  "form": [
+    {
+      "type": "questions",
+      "key": "response",
+      "title": "Let's check your mood",
+      "items": [
+        {
+          "type": "question",
+          "title": "Are you happy?",
+          "activeClass": "btn-success",
+          "optionsType": "radiobuttons",
+          "options": [
+            {
+              "title": "Yes",
+              "value": "happy",
+              "next": "q2",
+              "htmlClass": "btn-primary"
+            },
+            {
+              "title": "No",
+              "value": "sad",
+              "submit": true
+            }
+          ]
+        },
+        {
+          "type": "question",
+          "qid": "q2",
+          "title": "Really happy?",
+          "options": [
+            {
+              "title": "Yes",
+              "value": "reallyhappy",
+              "submit": true
+            },
+            {
+              "title": "No",
+              "value": "happy",
+              "submit": true
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
+```
 ---
 [Back to top](#toc)
 
@@ -1926,7 +2008,7 @@ var good = '<div><p>First paragraph</p><p>Second paragraph</p></div>';
 [Back to top](#toc)
 
 ## <a name="extending-data"></a>The default template data object
-By default, JSON Form generates and passes the following data object to create the HTML from the template string. Actual values obviously depend on the element that is being rendered. 
+By default, JSON Form generates and passes the following data object to create the HTML from the template string. Actual values obviously depend on the element that is being rendered.
 
 ```javascript
 var data = {
